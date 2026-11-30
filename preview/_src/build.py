@@ -804,12 +804,19 @@ def features():
     <span class="fx-k">Next steps</span><ul><li>Pieter updates the pricing sheet</li><li>Aisha tells the launch partners</li></ul>
   </div>
 </div>"""
-    share_ui = f"""<div class="fx-share" aria-hidden="true">
-  <div class="fx-share-card">
-    <span class="fx-k">Share your notes</span>
-    <b>Launch check-in</b>
-    <div class="fx-chips"><span>{ui("mail")}Email</span><span>{ui("file-text")}PDF</span><span>{ui("link")}Copy link</span><span>{ui("message-circle")}Message</span></div>
-  </div>
+    apps = [("zoom", "Zoom"), ("teams", "Microsoft Teams"), ("google-meet", "Google Meet"), ("whatsapp", "WhatsApp"),
+            ("notion", "Notion"), ("slack", "Slack"), ("gmail", "Gmail"), ("linkedin", "LinkedIn")]
+    app_html = "".join(f'<span class="fs-app" style="--d:{i}"><img src="assets/icons/{k}.svg" alt="" width="40" height="40"></span>' for i, (k, n) in enumerate(apps))
+    share_ui = f"""<div class="fx-share2" aria-hidden="true">
+  <div class="fs-apps">{app_html}</div>
+  <svg class="fs-arrow" viewBox="0 0 120 150" fill="none"><path d="M24 146 C 30 112, 58 112, 54 96 C 50 82, 30 92, 40 106 C 52 122, 92 92, 96 18" stroke="#1d1d1f" stroke-width="3.2" stroke-linecap="round"/><path d="M80 30 L96 12 L106 34" stroke="#1d1d1f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="fs-phone"><div class="fs-screen">
+    <div class="fs-status"><b>10:42</b><span class="fs-island"></span><span class="fs-sig"><i></i><i></i><i></i><i></i></span></div>
+    <div class="fs-bar">{ui("chevron-left")}<img src="assets/img/logo-dark.png" alt="" width="337" height="220"><span class="fs-share-btn">{ui("share-2")}</span>{ui("ellipsis")}</div>
+    <b class="fs-title">Launch check-in</b>
+    <div class="fs-tabs"><span class="on">{ui("audio-lines")}Transcript</span><span>{ui("file-text")}</span><span>{ui("list-checks")}</span><span>{ui("bot")}</span></div>
+    <p class="fs-line"><i></i>Thandi <time>00:04</time></p>
+  </div></div>
 </div>"""
     rows = [
         ("01", "Structured meeting notes, organised for you",
