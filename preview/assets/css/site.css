@@ -1190,3 +1190,18 @@ body{color:var(--ink)}
 .fh-tag{top:20px;bottom:auto;left:20px}
 @media (max-width:700px){.fh-note{top:17%}.fh-tag{top:14px;left:14px}}
 .fh-cloud{width:clamp(30px,2.6vw,40px);height:auto;flex:none;margin-top:1px}
+
+/* Features: four steps with aligned rows (pill, title, text, list line up across cards) */
+.fx-steps{grid-template-rows:auto auto auto auto;gap:0 20px}
+.fx-step{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start;padding:30px 28px 28px;border-radius:var(--radius-l)}
+.fx-pill{justify-self:start;align-self:start;padding:7px 14px;border-radius:999px;background:#f2f2f4;color:#1d1d1f;font-size:14px;font-weight:600}
+.fx-step h3{margin:22px 0 10px;font-family:var(--font-display);font-weight:500;font-stretch:110%;font-size:clamp(1.25rem,1.6vw,1.5rem);letter-spacing:-.03em;line-height:1.15}
+.fx-step p{margin:0;font-size:15.5px;line-height:1.65}
+.fx-dots{list-style:none;margin:22px 0 0;padding:0;align-self:start}
+.fx-dots li{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink)}
+.fx-dots li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#1d1d1f;box-shadow:0 0 0 5px #ececef}
+@media (max-width:980px){.fx-steps{grid-template-rows:none;gap:20px}.fx-step{grid-row:auto;grid-template-rows:none}}
+@media (max-width:980px) and (min-width:761px){
+  .fx-steps{grid-template-rows:repeat(2,auto auto auto auto);gap:0 20px}
+  .fx-step{grid-row:span 4;grid-template-rows:subgrid;margin-bottom:20px}
+}

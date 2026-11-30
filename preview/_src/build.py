@@ -831,12 +831,19 @@ def features():
         rw += (f'<div class="fx-row{" fx-flip" if i % 2 else ""}"><div class="fx-media {mcls}">{media}</div>'
                f'<div class="fx-text"><span class="fx-n">{n}</span><h3>{e(h)}</h3><p>{e(p)}</p><ul class="points">{lis}</ul></div></div>')
     steps = [
-        ("Open the folio and tap to start", "The listening device built into the folio starts capturing the meeting. No phone, no app to open."),
-        ("Automatic transcription", "Every word is written down as people talk, with each speaker's name."),
-        ("AI writes your notes and mind map", "From the transcript it makes the summary, decisions, action items and a mind map."),
-        ("Review and share from your inbox", "Your notes arrive by email when the meeting ends. Check them, change anything, then share."),
+        ("Record your meeting", "Open the folio and tap the built-in AI listening device. It starts capturing the meeting while you stay in the conversation.",
+         ["One-tap record", "Built into the folio", "No phone needed"]),
+        ("Automatic transcription", "Speech is turned into text as people talk, with each line marked by who said it and when.",
+         ["Speaker labels", "Timestamps", "Multiple languages"]),
+        ("AI notes and mind map", "Within moments of the meeting ending, the transcript becomes structured notes, a summary, action items and a mind map.",
+         ["Structured notes", "Mind map", "Action items"]),
+        ("Review, edit and share", "Everything arrives in your inbox. Check and change the notes, then share them or send the drafted follow-up email.",
+         ["Sent to your inbox", "Edit before sharing", "Follow-up drafted"]),
     ]
-    st = "".join(f'<li class="fx-step"><span class="fx-sn">{i + 1}</span><h3>{e(h)}</h3><p>{e(p)}</p></li>' for i, (h, p) in enumerate(steps))
+    st = "".join(
+        f'<li class="fx-step"><span class="fx-pill">Step {i + 1}</span><h3>{e(h)}</h3><p>{e(p)}</p>'
+        f'<ul class="fx-dots">{"".join(f"<li>{e(x)}</li>" for x in pts)}</ul></li>'
+        for i, (h, p, pts) in enumerate(steps))
     more = [
         ("audio-lines", "Audio to text", "What's said in the room becomes text as the meeting happens."),
         ("notebook-pen", "AI meeting notes", "Structured notes with decisions and action items, sent to your inbox."),
@@ -855,7 +862,7 @@ def features():
   <div class="fx-rows">{rw}</div>
 </div></section>
 <section class="section ground-surface"><div class="wrap">
-  <div class="s-head"><span class="eyebrow">How it works</span><h2>How you get AI meeting notes</h2><p>Four steps, and you only do the first one.</p></div>
+  <div class="s-head"><span class="eyebrow">How it works</span><h2>How you get AI meeting notes</h2><p>From the meeting room to polished notes in minutes, not hours.</p></div>
   <ol class="fx-steps">{st}</ol>
 </div></section>
 <section class="section"><div class="wrap">
