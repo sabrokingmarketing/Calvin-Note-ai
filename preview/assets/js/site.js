@@ -335,6 +335,12 @@
 
   /* Scratch scratchCards (homepage section and the welcome pop-up). Revealing one reveals them all. */
   var scratchCards = [];
+  var LEATHER = new Image();
+  LEATHER.decoding = "async";
+  LEATHER.src = "assets/img/scratch-leather.webp";
+  LEATHER.addEventListener("load", function () {
+    scratchCards.forEach(function (c) { if (c && c.untouched()) c.paint(); });
+  });
   function setupScratch(sc) {
     var canvas = sc.querySelector("canvas");
     var ctx = canvas.getContext("2d");
@@ -352,26 +358,30 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var w = r.width, h = r.height;
       ctx.globalCompositeOperation = "source-over";
-      var g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, "#1c1c1e"); g.addColorStop(.42, "#636366"); g.addColorStop(.58, "#e5e5ea"); g.addColorStop(.74, "#636366"); g.addColorStop(1, "#1c1c1e");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      for (var i = 0; i < w * h / 60; i++) {
-        ctx.fillStyle = "rgba(255,255,255," + (Math.random() * .12).toFixed(3) + ")";
-        ctx.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2);
+      ctx.globalAlpha = 1;
+      /* the cover is the tan leather folio (falls back to plain tan until the photo loads) */
+      ctx.fillStyle = "#c49a70"; ctx.fillRect(0, 0, w, h);
+      if (LEATHER.complete && LEATHER.naturalWidth) {
+        var iw = LEATHER.naturalWidth, ih = LEATHER.naturalHeight, k = Math.max(w / iw, h / ih);
+        var dw = iw * k, dh = ih * k;
+        ctx.drawImage(LEATHER, (w - dw) / 2, (h - dh) / 2, dw, dh);
       }
-      ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
-      ctx.beginPath(); ctx.moveTo(14, h * .22); ctx.lineTo(w / 2, h * .62); ctx.lineTo(w - 14, h * .22); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.strokeStyle = "rgba(255,255,255,.35)";
-      ctx.strokeRect(10.5, 10.5, w - 21, h - 21);
-      ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+      /* soft light from the top-left, like a product shot */
+      var sh = ctx.createLinearGradient(0, 0, w, h);
+      sh.addColorStop(0, "rgba(255,255,255,.10)"); sh.addColorStop(.55, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(60,36,18,.16)");
+      ctx.fillStyle = sh; ctx.fillRect(0, 0, w, h);
+      /* pressed-into-leather lettering: dark brown with a light edge underneath */
+      function deboss(text, x, y, colour) {
+        ctx.fillStyle = "rgba(255,240,220,.45)"; ctx.fillText(text, x, y + 1);
+        ctx.fillStyle = colour; ctx.fillText(text, x, y);
+      }
+      ctx.textAlign = "center";
       ctx.font = "600 13px Inter, system-ui, sans-serif";
-      ctx.fillText((CFG.brand || "").toUpperCase() + " REWARDS", w / 2, h * .16);
+      deboss((CFG.brand || "").toUpperCase() + " REWARDS", w / 2, h * .14, "#3a2818");
       ctx.font = "500 " + Math.max(22, Math.round(w / 15)) + "px 'Inter Tight', Inter, system-ui, sans-serif";
-      ctx.fillText("Scratch to reveal", w / 2, h * .8);
-      ctx.font = "400 14px Inter, system-ui, sans-serif";
-      ctx.fillStyle = "rgba(255,255,255,.85)";
-      ctx.fillText("Use a finger or your mouse", w / 2, h * .8 + 26);
+      deboss("Scratch to reveal", w / 2, h * .8, "#2e1f12");
+      ctx.font = "500 14px Inter, system-ui, sans-serif";
+      deboss("Use a finger or your mouse", w / 2, h * .8 + 26, "#3a2818");
     }
     function point(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     function scratchLine(a, b) {

@@ -515,7 +515,7 @@ def home():
     for i, (pill, when, h, p, items, bg) in enumerate(steps):
         lis = "".join(f'<li class="{"done" if i == 2 else ""}"><i></i>{e(t)}</li>' for t in items)
         cards += (f'<button type="button" class="step-card" data-pos="{i}" aria-label="Show {when.lower()} the meeting">'
-                  f'<span class="bg" style="background-image:url(assets/img/{bg}-1200.webp)"></span>'
+                  f'<span class="bg bg-{i + 1}"></span>'
                   f'<span class="pill">{pill} · {when}</span><span class="ui"><h4>{e(h)}</h4><ul>{lis}</ul></span></button>')
         tabs += (f'<button class="step-tab" role="tab" id="st-t{i}" aria-selected="{"true" if i == 0 else "false"}" '
                  f'aria-controls="st-p{i}" tabindex="{0 if i == 0 else -1}">{when}<span class="long"> the meeting</span></button>')
