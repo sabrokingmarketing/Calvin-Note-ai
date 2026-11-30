@@ -1068,3 +1068,11 @@ body{color:var(--ink)}
 /* room for the speaking ring so it is never clipped */
 .rec-window{padding-left:12px}
 .rl-in{padding-left:6px;padding-top:14px}
+
+/* Step cards: black leather texture, softened so it reads as a subtle grain */
+.step-card .bg.bg-1,.step-card .bg.bg-2,.step-card .bg.bg-3{background:#1d1d1f}
+.step-card .bg::before{content:"";position:absolute;inset:0;background:url(../img/leather-black-1200.webp) center/cover no-repeat;opacity:.5}
+.step-card .bg.bg-2::before{background-position:30% 40%}
+.step-card .bg.bg-3::before{background-position:70% 60%}
+.step-card .bg::after{display:block;opacity:1;mix-blend-mode:normal;
+  background:radial-gradient(90% 80% at 30% 0%,rgba(255,255,255,.07),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.25))}
