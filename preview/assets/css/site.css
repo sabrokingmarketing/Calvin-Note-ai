@@ -961,3 +961,10 @@ body{color:var(--ink)}
   .hx-prod{top:auto;margin-top:-3.5vw}
   .hx-bottom{padding-bottom:56px}
 }
+
+/* Closing call-to-action: warm light-trail photo, darkened behind the text */
+.close.sky{background:#1a0c05 url(../img/cta-light-1600.webp) center/cover no-repeat}
+.close.sky::after{display:block;content:"";position:absolute;inset:0;height:auto;z-index:0;pointer-events:none;
+  background:radial-gradient(65% 70% at 50% 50%,rgba(10,6,3,.78) 0%,rgba(10,6,3,.58) 55%,rgba(10,6,3,.38) 100%)}
+.close.sky > .wrap{position:relative;z-index:1}
+@media (max-width:700px){.close.sky{background-image:url(../img/cta-light-960.webp)}}
