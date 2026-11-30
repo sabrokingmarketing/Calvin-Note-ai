@@ -564,7 +564,7 @@ def home():
   <div class="hx-word wrap" aria-hidden="true"><span data-fit>HiNoterBook</span></div>
   <div class="hx-prod">
     <img src="assets/img/folio-trio-1600.webp" srcset="assets/img/folio-trio-800.webp 800w, assets/img/folio-trio-1600.webp 1400w" sizes="(max-width: 700px) 92vw, 46vw" width="1400" height="946" alt="The HiNoterBook leather folios in tan, black and blush" fetchpriority="high" decoding="async">
-    <div class="hx-callout" aria-hidden="true"><p>Built-in AI listening device.<br>Every note sent to your inbox.</p><span class="hx-line"></span></div>
+    <div class="hx-callout" aria-hidden="true"><p>Where luxury leather<br>meets tech.</p><span class="hx-line"></span></div>
   </div>
   <div class="wrap hx-bottom">
     <h1 id="hero-title"><span class="hx-pill">In-person AI NoteTaker</span><span class="sr-only">The HiNoterBook</span></h1>
