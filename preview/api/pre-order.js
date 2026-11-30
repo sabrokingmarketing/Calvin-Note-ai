@@ -24,9 +24,9 @@ const GIFT_VALUE = 999;
 const COLOURS = ["Tan", "Onyx", "Stone", "Blush"];
 const PROVINCES = ["Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "Northern Cape", "North West", "Western Cape"];
 
-const BLUE = "#1f5bd6";
+const BLUE = "#1d1d1f";
 const INK = "#0b0d12";
-const MUTED = "#59606d";
+const MUTED = "#6e6e73";
 const LINE = "#e5e9f0";
 
 /* Rand the South African way: R7 499 */
@@ -72,11 +72,11 @@ async function sendEmail(key, payload) {
 
 function shell(logoUrl, preheader, inner) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(BRAND)}</title></head>
-<body style="margin:0;padding:0;background:#eef3fb;">
+<body style="margin:0;padding:0;background:#f5f5f7;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3fb;"><tr><td align="center" style="padding:28px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;"><tr><td align="center" style="padding:28px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;color:${INK};">
-<tr><td style="background:${BLUE};background-image:linear-gradient(160deg,#3a7ff0,#1d4fa8);padding:26px 32px;" align="left">
+<tr><td style="background:#1d1d1f;padding:26px 32px;" align="left">
 <img src="${esc(logoUrl)}" width="132" alt="${esc(BRAND)}" style="display:block;height:auto;border:0;">
 </td></tr>
 ${inner}
@@ -110,7 +110,7 @@ function customerEmail(o, logoUrl) {
     ["We confirm the details", "Your colour, delivery and how to pay."],
     ["You pay, we deliver", "Only once everything is confirmed with you."]
   ].map(function (s, i) {
-    return `<tr><td width="34" style="vertical-align:top;padding:8px 0;"><div style="width:24px;height:24px;border-radius:50%;background:#eaf1fe;color:${BLUE};font-size:13px;font-weight:700;line-height:24px;text-align:center;">${i + 1}</div></td>
+    return `<tr><td width="34" style="vertical-align:top;padding:8px 0;"><div style="width:24px;height:24px;border-radius:50%;background:#f2f2f4;color:${BLUE};font-size:13px;font-weight:700;line-height:24px;text-align:center;">${i + 1}</div></td>
 <td style="padding:8px 0;font-size:15px;line-height:1.5;"><b>${esc(s[0])}</b><br><span style="color:${MUTED};">${esc(s[1])}</span></td></tr>`;
   }).join("");
 
@@ -232,7 +232,7 @@ module.exports = async function handler(req, res) {
   const ref = "HNB-" + now.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   const when = now.toLocaleString("en-ZA", { timeZone: "Africa/Johannesburg", dateStyle: "medium", timeStyle: "short" });
   const host = req.headers["x-forwarded-host"] || req.headers.host;
-  const logoUrl = "https://" + host + "/assets/img/logo-outline.png";
+  const logoUrl = "https://" + host + "/assets/img/logo-light.png";
   const phoneTel = digits.startsWith("0") ? "+27" + digits.slice(1) : (digits.startsWith("27") ? "+" + digits : digits);
 
   const o = { name, firstName: name.split(/\s+/)[0], email, phone, phoneTel, colour, province, notes, reward, price, ref, when };

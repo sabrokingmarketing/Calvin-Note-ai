@@ -217,7 +217,7 @@ def head(title, desc, path):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>window.SITE={json.dumps({"brand": S.BRAND, "price": S.PRICE, "priceReward": S.PRICE_REWARD, "reward": S.REWARD, "gift": S.GIFT + " worth " + S.GIFT_VALUE, "whatsapp": S.WHATSAPP, "email": S.EMAIL, "orderEmail": S.ORDER_EMAIL})};</script>
 {TOP_SCRIPT}<script defer src="assets/js/site.js"></script>
@@ -235,7 +235,7 @@ def header(path):
         for f, l in S.NAV + [("contact.html", "Contact")])
     return f"""<header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="index.html" aria-label="{e(S.BRAND)} home"><img class="brand-logo" src="assets/img/logo-outline.png" alt="{e(S.BRAND)}" width="337" height="220"></a>
+    <a class="brand" href="index.html" aria-label="{e(S.BRAND)} home"><img class="brand-logo logo-on-dark" src="assets/img/logo-light.png" alt="{e(S.BRAND)}" width="337" height="220"><img class="brand-logo logo-on-light" src="assets/img/logo-dark.png" alt="" aria-hidden="true" width="337" height="220"></a>
     <nav class="nav-pill" aria-label="Main">{links}</nav>
     <div class="head-actions">
       <a class="btn btn-white btn-sm" href="pre-order.html">Pre-order<span class="long">&nbsp;· {S.PRICE}</span></a>
@@ -256,7 +256,7 @@ def footer():
   <div class="wrap">
     <div class="f-top">
       <div>
-        <a class="brand" href="index.html" aria-label="{e(S.BRAND)} home"><img class="brand-logo" src="assets/img/logo.png" alt="{e(S.BRAND)}" width="337" height="220"></a>
+        <a class="brand" href="index.html" aria-label="{e(S.BRAND)} home"><img class="brand-logo" src="assets/img/logo-light.png" alt="{e(S.BRAND)}" width="337" height="220"></a>
         <p>A stitched folio with a built-in AI listening device. Made for people who live in meetings. Pre-orders open in South Africa.</p>
         <a class="btn btn-primary btn-sm f-cta" href="pre-order.html">Pre-order for {S.PRICE} {ARR}</a>
       </div>
@@ -353,7 +353,7 @@ def app_frame():
         <aside class="mlist"><div class="mlist-h">Inbox <span>1 new</span></div>{rows}</aside>
         <article class="mread">
           <div class="mhead">
-            <span class="mlogo"><img src="assets/img/logo.png" alt=""></span>
+            <span class="mlogo"><img src="assets/img/logo-dark.png" alt=""></span>
             <div><h5>Your notes: Launch check-in</h5><p><b>{e(S.BRAND)}</b> to me · Today 10:42 · sent when your meeting ended</p></div>
           </div>
           <div class="mcard">
@@ -511,14 +511,24 @@ def home():
         for i, (_, _, h, p, _, _) in enumerate(steps))
 
     body = f"""
-<section class="sky hero"><div class="wrap" data-enter>
-  <span class="hero-fact"><b>New</b>Pre-orders open · Free HiNoter Earpods</span>
-  <h1>The leather notebook that takes your meeting notes</h1>
-  <p class="lede">A stitched folio with a built-in AI listening device. It takes every note and sends them straight to your inbox after the meeting, so you can stay in the conversation.</p>
-  <div class="actions"><a class="btn btn-primary" href="pre-order.html">Pre-order for {S.PRICE} {ARR}</a><a class="btn btn-white" href="how-it-works.html">See how it works</a></div>
-</div>
-<div class="stage">{app_frame()}<img class="folio-float" src="assets/img/folio-trio-1600.webp" srcset="assets/img/folio-trio-800.webp 800w, assets/img/folio-trio-1600.webp 1400w" sizes="(max-width: 700px) 56vw, 460px" width="1400" height="946" alt="HiNoterBook folios in tan, black and blush" decoding="async"></div>
+<section class="hx" aria-labelledby="hero-title">
+  <div class="hx-word wrap" aria-hidden="true"><span data-fit>HiNoterBook</span></div>
+  <div class="hx-prod">
+    <img src="assets/img/folio-trio-1600.webp" srcset="assets/img/folio-trio-800.webp 800w, assets/img/folio-trio-1600.webp 1400w" sizes="(max-width: 700px) 92vw, 46vw" width="1400" height="946" alt="The HiNoterBook leather folios in tan, black and blush" fetchpriority="high" decoding="async">
+    <div class="hx-callout" aria-hidden="true"><p>Built-in AI listening device.<br>Every note sent to your inbox.</p><span class="hx-line"></span></div>
+  </div>
+  <div class="wrap hx-bottom">
+    <h1 id="hero-title"><span class="hx-pill">In-person AI NoteTaker</span><span class="hx-title">The HiNoterBook</span></h1>
+    <p class="hx-sub">A stitched leather folio that listens to your meeting and emails you every note when it ends, so you can stay in the conversation.</p>
+    <div class="hx-actions"><a class="btn-square" href="pre-order.html">Pre-order · {S.PRICE}</a><a class="btn-line" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2v11.6c0 .8.9 1.3 1.6.8l8.6-5.8c.6-.4.6-1.2 0-1.6l-8.6-5.8C9.9 4.9 9 5.4 9 6.2z"/></svg>Watch the film</a></div>
+  </div>
+  <div class="ticker" aria-label="Highlights"><div class="ticker-track"><ul><li>Pre-orders now open</li><li>Free HiNoter Earpods worth {S.GIFT_VALUE}</li><li>RRP {S.PRICE} once-off</li><li>Scratch the card for {S.REWARD} off</li><li>Built-in AI listening device</li><li>Every note sent to your inbox</li></ul><ul aria-hidden="true"><li>Pre-orders now open</li><li>Free HiNoter Earpods worth {S.GIFT_VALUE}</li><li>RRP {S.PRICE} once-off</li><li>Scratch the card for {S.REWARD} off</li><li>Built-in AI listening device</li><li>Every note sent to your inbox</li></ul></div></div>
 </section>
+
+<section class="section inbox-sec"><div class="wrap">
+  <div class="s-head"><span class="eyebrow">After every meeting</span><h2>Every note, waiting in your inbox</h2><p>When the meeting ends, The HiNoterBook emails you the summary, the decisions, who does what, and a follow-up email ready to send.</p></div>
+  <div class="stage">{app_frame()}</div>
+</div></section>
 
 <section class="section film-sec" id="film"><div class="wrap">
   <div class="s-head"><span class="eyebrow">See it in action</span><h2>One tap, and it starts listening</h2><p>Thirty seconds in a real boardroom: open the folio, tap the built-in listening device, and get on with the meeting.</p></div>
