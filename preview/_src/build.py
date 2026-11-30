@@ -774,7 +774,7 @@ def features_hero():
     <div class="fh-sec"><b>Key decisions</b>
       <p class="txt"><strong>New launch date:</strong> 3 March, after the supplier's update.</p></div>
   </div>
-  <div class="fh-call">{ui("sparkles")}<span><b>Decision:</b> the launch moves to 3 March and the price holds for the first 100 orders.</span></div>
+  <div class="fh-call"><img class="fh-cloud" src="assets/img/logo-light.png" alt="" width="337" height="220"><span><b>Decision:</b> the launch moves to 3 March and the price holds for the first 100 orders.</span></div>
   <span class="fh-tag">Example</span>
 </div>"""
     return f"""<section class="sky page-hero fh"><div class="wrap fh-grid" data-enter>

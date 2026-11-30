@@ -1189,3 +1189,4 @@ body{color:var(--ink)}
 .page-hero.fh h1{max-width:none;font-size:clamp(2.4rem,4.6vw,4.5rem)}
 .fh-tag{top:20px;bottom:auto;left:20px}
 @media (max-width:700px){.fh-note{top:17%}.fh-tag{top:14px;left:14px}}
+.fh-cloud{width:clamp(30px,2.6vw,40px);height:auto;flex:none;margin-top:1px}
