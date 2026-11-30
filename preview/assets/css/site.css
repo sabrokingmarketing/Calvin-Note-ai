@@ -1242,3 +1242,6 @@ body{color:var(--ink)}
   @keyframes fsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.9cqw)}}
 }
 .fs-arrow{left:62%;top:38%;width:13cqw}
+/* Features: photos for action items and mind maps */
+.fx-media-photo img.fx-pos-actions{object-position:50% 42%}
+.fx-media-photo img.fx-pos-mindmap{object-position:18% 50%}

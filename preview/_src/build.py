@@ -790,12 +790,12 @@ def features_hero():
 
 
 def features():
-    tan = ('<img src="assets/img/folio-tan-1200.webp" srcset="assets/img/folio-tan-640.webp 640w, assets/img/folio-tan-1200.webp 1200w" '
-           'sizes="(max-width: 860px) 92vw, 560px" width="1200" height="1200" loading="lazy" decoding="async" '
-           'alt="The tan HiNoterBook folio with its stitched envelope flap">')
-    onyx = ('<img src="assets/img/folio-onyx-1200.webp" srcset="assets/img/folio-onyx-640.webp 640w, assets/img/folio-onyx-1200.webp 1200w" '
-            'sizes="(max-width: 860px) 92vw, 560px" width="1200" height="1200" loading="lazy" decoding="async" '
-            'alt="The black HiNoterBook folio with its stitched envelope flap">')
+    tan = ('<img class="fx-pos-actions" src="assets/img/feat-actions-1200.webp" srcset="assets/img/feat-actions-640.webp 640w, assets/img/feat-actions-1200.webp 1200w" '
+           'sizes="(max-width: 860px) 92vw, 560px" width="1200" height="1560" loading="lazy" decoding="async" '
+           'alt="The tan HiNoterBook folio with a phone showing the meeting\'s action items as a to-do list">')
+    onyx = ('<img class="fx-pos-mindmap" src="assets/img/feat-mindmap-1200.webp" srcset="assets/img/feat-mindmap-640.webp 640w, assets/img/feat-mindmap-1200.webp 1200w" '
+            'sizes="(max-width: 860px) 92vw, 560px" width="1200" height="600" loading="lazy" decoding="async" '
+            'alt="The black HiNoterBook folio open on a desk, with a mind map of the meeting on the phone and handwritten notes beside it">')
     notes_ui = f"""<div class="fx-doc" aria-hidden="true">
   <div class="doc-head">{ui("mail")}Notes: Launch check-in<span class="demo-tag">Example</span></div>
   <div class="fx-doc-body">
