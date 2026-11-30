@@ -968,3 +968,17 @@ body{color:var(--ink)}
   background:radial-gradient(65% 70% at 50% 50%,rgba(10,6,3,.78) 0%,rgba(10,6,3,.58) 55%,rgba(10,6,3,.38) 100%)}
 .close.sky > .wrap{position:relative;z-index:1}
 @media (max-width:700px){.close.sky{background-image:url(../img/cta-light-960.webp)}}
+
+/* Laptop section: a soft recording wave moving behind the laptop */
+.inbox-sec{position:relative;overflow-x:clip}
+.inbox-sec .stage > :not(.rec-wave){position:relative;z-index:1}
+.rec-wave{position:absolute;z-index:0;left:50%;top:50%;width:100vw;height:clamp(180px,42vw,560px);transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:space-between;padding-inline:max(12px,2vw);pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)}
+.rec-wave i{display:block;flex:0 0 auto;width:clamp(2px,.32vw,5px);height:var(--h);border-radius:999px;
+  background:linear-gradient(180deg,#c7c7cc,#8e8e93 50%,#c7c7cc);opacity:.55;transform:scaleY(.35);transform-origin:center;
+  animation:recWave 1.5s cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:calc(var(--i) * -47ms)}
+@keyframes recWave{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@media (max-width:700px){.rec-wave i:nth-child(2n){display:none}.rec-wave{height:clamp(200px,70vw,320px)}}
+@media (prefers-reduced-motion:reduce){.rec-wave i{animation:none;transform:scaleY(.7)}}
+.rec-wave.is-paused i{animation-play-state:paused}

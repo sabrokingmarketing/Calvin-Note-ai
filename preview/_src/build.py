@@ -328,6 +328,19 @@ def faq_block(items, idp, heading="Frequently asked questions", aside=True):
 
 # ---------- Shared components ----------
 
+def wave_bars(n=120):
+    """Decorative recording wave behind the laptop: bar heights from a smooth sum of sine waves (no randomness, so builds are identical)."""
+    import math
+    bars = []
+    for i in range(n):
+        x = i / (n - 1)
+        env = math.sin(math.pi * x) ** 0.6
+        v = 0.55 * abs(math.sin(x * 19.0)) + 0.3 * abs(math.sin(x * 47.0 + 1.3)) + 0.15 * abs(math.sin(x * 91.0 + 0.4))
+        h = max(6, round(100 * env * (0.25 + 0.75 * v)))
+        bars.append(f'<i style="--h:{h}%;--i:{i}"></i>')
+    return '<div class="rec-wave" aria-hidden="true">' + "".join(bars) + '</div>'
+
+
 def app_frame():
     """Laptop screen: an email inbox with the notes email The HiNoterBook sends after a meeting (example)."""
     mails = [
@@ -527,7 +540,7 @@ def home():
 
 <section class="section inbox-sec"><div class="wrap">
   <div class="s-head"><span class="eyebrow">After every meeting</span><h2>Every note, waiting in your inbox</h2><p>When the meeting ends, The HiNoterBook emails you the summary, the decisions, who does what, and a follow-up email ready to send.</p></div>
-  <div class="stage">{app_frame()}</div>
+  <div class="stage">{wave_bars()}{app_frame()}</div>
 </div></section>
 
 <section class="section film-sec" id="film"><div class="wrap">

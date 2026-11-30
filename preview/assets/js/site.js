@@ -607,3 +607,13 @@
     });
   }
 })();
+
+/* Recording wave behind the laptop: only animate while it is on screen */
+(function () {
+  var w = document.querySelector(".rec-wave");
+  if (!w || !("IntersectionObserver" in window)) return;
+  w.classList.add("is-paused");
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { w.classList.toggle("is-paused", !e.isIntersecting); });
+  }, { rootMargin: "100px 0px" }).observe(w);
+})();
