@@ -627,3 +627,89 @@
     es.forEach(function (e) { w.classList.toggle("is-paused", !e.isIntersecting); });
   }, { rootMargin: "100px 0px" }).observe(w);
 })();
+
+/* Live transcript demo: each line is "heard" word by word, then tagged as a decision, action or open question */
+(function () {
+  var box = document.querySelector("[data-transcript]");
+  if (!box) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var lines = [].slice.call(box.querySelectorAll(".rl"));
+  var clock = box.querySelector(".rec-clock");
+  var status = box.querySelector(".rec-status");
+  var cDec = box.querySelector('[data-count="decision"]');
+  var cAct = box.querySelector('[data-count="action"]');
+  var names = { TN: "Thandi", PV: "Pieter", AK: "Aisha" };
+  var timers = [], tick = null, running = false, secs = 0, target = 0;
+
+  lines.forEach(function (li) {
+    var p = li.querySelector("p"), words = p.textContent.trim().split(/\s+/);
+    p.textContent = "";
+    words.forEach(function (w, k) {
+      var s = document.createElement("span"); s.className = "w"; s.textContent = w; p.appendChild(s);
+      if (k < words.length - 1) p.appendChild(document.createTextNode(" "));
+    });
+    var t = li.querySelector("time").textContent.split(":");
+    li._t = (+t[0]) * 60 + (+t[1]);
+  });
+
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function showClock() { clock.textContent = pad(Math.floor(secs / 60)) + ":" + pad(secs % 60); }
+  function counts() {
+    var d = box.querySelectorAll(".rl.tagged .rl-decision").length, a = box.querySelectorAll(".rl.tagged .rl-action").length;
+    cDec.textContent = d; cAct.textContent = a;
+    box.querySelector('[data-label="decision"]').textContent = d === 1 ? "decision" : "decisions";
+    box.querySelector('[data-label="action"]').textContent = a === 1 ? "action" : "actions";
+  }
+  function reset() {
+    lines.forEach(function (li) {
+      li.classList.remove("on", "tagged", "speaking");
+      [].forEach.call(li.querySelectorAll(".w"), function (w) { w.classList.remove("in"); });
+    });
+    secs = 0; target = 0; showClock(); counts();
+    box.classList.remove("is-done", "is-fading");
+    status.textContent = "Listening · 3 speakers";
+  }
+  function play(i) {
+    if (!running) return;
+    if (i >= lines.length) {
+      lines.forEach(function (li) { li.classList.remove("speaking"); });
+      box.classList.add("is-done");
+      status.textContent = "Meeting ended · notes on their way to your inbox";
+      later(function () {
+        box.classList.add("is-fading");
+        later(function () { reset(); play(0); }, 600);
+      }, 4200);
+      return;
+    }
+    var li = lines[i];
+    lines.forEach(function (x) { x.classList.remove("speaking"); });
+    li.classList.add("on", "speaking");
+    target = li._t;
+    status.textContent = names[li.getAttribute("data-who")] + " is speaking";
+    var ws = li.querySelectorAll(".w");
+    [].forEach.call(ws, function (w, k) { later(function () { w.classList.add("in"); }, 380 + k * 105); });
+    var end = 380 + ws.length * 105 + 200;
+    var tagged = !!li.querySelector(".rl-tag");
+    if (tagged) later(function () { li.classList.add("tagged"); counts(); }, end + 150);
+    later(function () { play(i + 1); }, end + (tagged ? 1300 : 650));
+  }
+  function start() {
+    if (running) return;
+    running = true;
+    box.classList.add("is-playing");
+    box.classList.remove("is-off");
+    reset();
+    tick = setInterval(function () { if (secs < target) { secs++; showClock(); } }, 90);
+    play(0);
+  }
+  function stop() {
+    running = false;
+    timers.forEach(clearTimeout); timers = [];
+    clearInterval(tick);
+    box.classList.add("is-off");
+  }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) start(); else stop(); });
+  }, { threshold: 0.25 }).observe(box);
+})();

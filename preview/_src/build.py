@@ -341,6 +341,42 @@ def wave_bars(n=120):
     return '<div class="rec-wave" aria-hidden="true">' + "".join(bars) + '</div>'
 
 
+def live_transcript():
+    """Example meeting being recorded: lines appear word by word and get tagged (site.js plays it; all text is in the HTML)."""
+    people = {"TN": ("Thandi", "#b9824f"), "PV": ("Pieter", "#5d5d62"), "AK": ("Aisha", "#8e8e93")}
+    lines = [
+        ("TN", "00:04", "The supplier needs two more weeks, so February won't hold.", ""),
+        ("PV", "00:21", "Then let's go for 3 March. I'll redo the pricing sheet by Friday.", "Decision · Launch on 3 March|Action · Pieter, pricing sheet"),
+        ("AK", "00:38", "I'll let the launch partners know by Wednesday.", "Action · Aisha, tell partners"),
+        ("TN", "00:52", "Do we keep the current price for the first 100 orders?", ""),
+        ("PV", "01:03", "Yes, keep it. We said we would.", "Decision · Price holds for 100 orders"),
+        ("AK", "01:15", "Who signs the supplier contract?", "Open question · Who signs"),
+        ("TN", "01:22", "I'll confirm that by Thursday.", "Action · Thandi, confirm signer"),
+    ]
+    rows = ""
+    for who, t, text, tags in lines:
+        name, col = people[who]
+        chips = "".join(
+            f'<span class="rl-tag rl-{x.split(" ")[0].lower()}">{e(x)}</span>' for x in tags.split("|") if x)
+        tagbox = f'<div class="rl-tags">{chips}</div>' if chips else ""
+        rows += (f'<li class="rl" data-who="{who}"><div class="rl-in">'
+                 f'<span class="rl-av" style="background:{col}" aria-hidden="true">{who}</span>'
+                 f'<div class="rl-body"><div class="rl-meta"><b>{name}</b><time>{t}</time></div>'
+                 f'<p>{e(text)}</p>{tagbox}</div></div></li>')
+    bars = "".join(f'<i style="--i:{i}"></i>' for i in range(32))
+    return (
+        '<div class="panel rec-panel" data-transcript>'
+        '<div class="rec-top"><span class="rec-live"><span class="rec-dot" aria-hidden="true"></span>Recording</span>'
+        '<span class="rec-title">Launch check-in</span><time class="rec-clock" aria-hidden="true">01:22</time></div>'
+        f'<div class="rec-meter" aria-hidden="true">{bars}</div>'
+        f'<div class="rec-window"><ol class="rec-lines" aria-label="Example transcript">{rows}</ol></div>'
+        '<div class="rec-foot"><span class="rec-typing" aria-hidden="true"><i></i><i></i><i></i></span>'
+        '<span class="rec-status">Listening · 3 speakers</span>'
+        '<span class="rec-count"><b data-count="decision">2</b> <span data-label="decision">decisions</span> · <b data-count="action">4</b> <span data-label="action">actions</span></span></div>'
+        '</div>'
+    )
+
+
 def app_frame():
     """Laptop screen: an email inbox with the notes email The HiNoterBook sends after a meeting (example)."""
     mails = [
@@ -567,10 +603,7 @@ def home():
   <div class="s-head"><h2>Every meeting, kept in one place</h2><p>What was said, what was decided and who owes what, in one record you can search and share.</p></div>
   <div class="duo">
     <div class="fcard tint-blue">
-      <div class="panel"><b style="display:block;font-size:17px;margin-bottom:16px">Live transcript</b>
-        <div class="tr-row"><span class="a" style="background:#d28f5a">TN</span><div><b>Thandi</b><p>The supplier needs two more weeks, so February won't hold.</p></div><time>00:00</time></div>
-        <div class="tr-row"><span class="a" style="background:#6aa0a0">PV</span><div><b>Pieter</b><p>Then let's go for 3 March. I'll redo the pricing sheet.</p></div><time>00:21</time></div>
-      </div>
+      {live_transcript()}
       <div class="txt"><h3>Everything in context</h3><p class="d">Each line is tied to who said it and when, so a decision never loses its reason.</p></div>
     </div>
     <div class="fcard tint-gold">
