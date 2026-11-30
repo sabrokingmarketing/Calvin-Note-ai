@@ -1266,3 +1266,46 @@ body{color:var(--ink)}
 .doc-head .demo-tag{margin-left:auto}
 @media (max-width:420px){.tab-x{display:none}}
 @media (max-width:760px){.tab-row .tablist{flex:1}}
+
+/* Ask the meeting: animated chat demo */
+.fcard .panel.ask-panel{padding:0;overflow:hidden}
+.ask{gap:0}
+.ask-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ask-head > img{width:40px;height:auto}
+.ask-head b{display:block;font-size:15px}
+.ask-head div span{font-size:12.5px;color:var(--muted)}
+.ask-live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#3a3a3c;background:#f2f2f4;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.ask-live i{width:7px;height:7px;border-radius:50%;background:#1d1d1f}
+.ask-thread{display:flex;flex-direction:column;gap:12px;padding:20px 18px 14px;min-height:236px;justify-content:flex-end}
+.ask .bubble.me{background:#f2f2f4;border:0;border-bottom-right-radius:6px}
+.ask-ai{display:flex;gap:10px;align-items:flex-end}
+.ask-av{flex:none;width:34px;height:34px;border-radius:50%;background:#1d1d1f;display:grid;place-items:center}
+.ask-av img{width:26px;height:auto}
+.ask .bubble.ai{background:#1d1d1f;color:#fff;border-bottom-left-radius:6px;max-width:88%;position:relative;min-height:46px}
+.ask-src{display:block;margin-top:8px;font-size:12px;color:rgba(255,255,255,.62)}
+.ask .prompts{padding:0 18px 12px}
+.ask .prompt[aria-pressed="true"]{border-color:#1d1d1f;color:#fff;background:#1d1d1f}
+.ask-input{display:flex;align-items:center;gap:2px;margin:0 18px 18px;padding:6px 6px 6px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14.5px;color:var(--muted);transition:border-color .25s}
+.ask-typed{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask-caret{width:2px;height:18px;background:#1d1d1f;opacity:0;margin-right:auto}
+.ask-send{flex:none;margin-left:auto;width:36px;height:36px;border-radius:10px;background:#1d1d1f;color:#fff;display:grid;place-items:center;transition:transform .2s var(--ease-out)}
+.ask-send svg{width:18px;height:18px}
+/* states while it plays */
+.ask.is-asking .ask-input{border-color:#1d1d1f}
+.ask.is-asking .ask-typed{color:var(--ink)}
+.ask.is-asking .ask-caret{opacity:1;animation:askCaret 1s steps(1) infinite}
+@keyframes askCaret{50%{opacity:0}}
+.ask:not(.is-q) .bubble.me{opacity:0;transform:translateY(8px) scale(.98)}
+.ask .bubble.me,.ask .ask-ai{transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+.ask:not(.is-thinking):not(.is-a) .ask-ai{opacity:0;transform:translateY(8px)}
+.ask.is-thinking .ask-text::before{content:"";display:inline-block;width:34px;height:10px;
+  background:radial-gradient(circle,#fff 2.5px,transparent 3px) 0 50%/11px 10px repeat-x;animation:askDots 1s ease-in-out infinite}
+@keyframes askDots{50%{opacity:.35}}
+.ask .ask-text .w{animation:askWord .3s var(--ease-out) both}
+@keyframes askWord{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+.ask .ask-src{transition:opacity .4s}
+.ask:not(.is-src) .ask-src{opacity:0}
+@media (max-width:700px){.ask-thread{min-height:260px}.ask-head div span{display:none}}
+.ask.is-thinking .ask-src{display:none}
+.ask.is-thinking .bubble.ai{min-height:0}
+.ask-head b{white-space:nowrap}

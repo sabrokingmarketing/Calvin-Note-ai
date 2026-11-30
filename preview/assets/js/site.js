@@ -281,22 +281,72 @@
     });
   });
 
-  /* Assistant demo (canned answers, clearly labelled as an example) */
+  /* Assistant demo (canned answers, clearly labelled as an example).
+     Plays on its own: the question is typed, sent, the answer appears word by word with its source,
+     then the next question. Clicking a question plays that one. Pauses on hover and off screen. */
   var chat = document.querySelector("[data-chat]");
   if (chat) {
     var answers = JSON.parse(chat.getAttribute("data-chat"));
-    var out = chat.querySelector(".bubble.ai");
-    var q = chat.querySelector(".bubble.me");
-    var promptBtns = Array.prototype.slice.call(document.querySelectorAll("[data-prompt]"));
-    promptBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        promptBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        var a = answers[b.getAttribute("data-prompt")];
-        q.textContent = b.textContent;
-        out.textContent = "…";
-        setTimeout(function () { out.textContent = a; }, reduce ? 0 : 380);
+    var thread = chat.querySelector(".ask-thread");
+    var meB = chat.querySelector(".bubble.me");
+    var aiWrap = chat.querySelector(".ask-ai");
+    var aiText = chat.querySelector(".ask-text");
+    var aiSrc = chat.querySelector(".ask-src");
+    var typed = chat.querySelector(".ask-typed");
+    var live = chat.querySelector(".ask-live");
+    var promptBtns = Array.prototype.slice.call(chat.querySelectorAll("[data-prompt]"));
+    var keys = promptBtns.map(function (b) { return b.getAttribute("data-prompt"); });
+    var askTimers = [], askIdx = 0, askOn = false, askHover = false, askInView = false;
+    function aT(fn, ms) { askTimers.push(setTimeout(fn, ms)); }
+    function clearAsk() { askTimers.forEach(clearTimeout); askTimers = []; }
+    function setLive(t) { live.lastChild.textContent = t; }
+    function showStatic(i) {
+      var k = keys[i], b = promptBtns[i];
+      promptBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      meB.textContent = b.textContent; aiText.textContent = answers[k][0]; aiSrc.textContent = answers[k][1];
+      chat.classList.remove("is-asking", "is-thinking", "is-q", "is-a"); chat.classList.add("is-q", "is-a", "is-src");
+    }
+    function play(i) {
+      clearAsk();
+      askIdx = i;
+      var k = keys[i], b = promptBtns[i], q = b.textContent, ans = answers[k][0].split(" ");
+      promptBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      chat.classList.remove("is-q", "is-a", "is-src", "is-thinking");
+      chat.classList.add("is-asking");
+      typed.textContent = ""; setLive("Listening");
+      for (var c = 1; c <= q.length; c++) (function (c) { aT(function () { typed.textContent = q.slice(0, c); }, 260 + c * 45); })(c);
+      var t = 260 + q.length * 45 + 350;
+      aT(function () {
+        chat.classList.remove("is-asking"); typed.textContent = "Ask about this meeting\u2026";
+        meB.textContent = q; chat.classList.add("is-q", "is-thinking"); setLive("Searching");
+        aiText.textContent = ""; aiSrc.textContent = answers[k][1];
+      }, t);
+      t += 1100;
+      aT(function () { chat.classList.remove("is-thinking"); chat.classList.add("is-a"); setLive("Answered"); }, t);
+      ans.forEach(function (w, n) {
+        aT(function () {
+          var sp = document.createElement("span"); sp.className = "w"; sp.textContent = (n ? " " : "") + w; aiText.appendChild(sp);
+        }, t + 60 + n * 70);
       });
+      t += 60 + ans.length * 70 + 250;
+      aT(function () { chat.classList.add("is-src"); setLive("Ready"); }, t);
+      aT(function () { if (askOn && !askHover) play((i + 1) % keys.length); else { askIdx = (i + 1) % keys.length; clearAsk(); } }, t + 3200);
+    }
+    function askStart() { if (askOn) return; askOn = true; play(askIdx); }
+    function askStop() { askOn = false; clearAsk(); showStatic(askIdx); }
+    promptBtns.forEach(function (b, i) {
+      b.addEventListener("click", function () { if (reduce) { showStatic(i); askIdx = i; return; } play(i); });
     });
+    if (reduce || !("IntersectionObserver" in window)) {
+      showStatic(0);
+    } else {
+      chat.addEventListener("mouseenter", function () { askHover = true; });
+      chat.addEventListener("mouseleave", function () { askHover = false; if (askOn && !askTimers.length) play(askIdx); });
+      new IntersectionObserver(function (es) {
+        askInView = es[0].isIntersecting;
+        if (askInView) askStart(); else askStop();
+      }, { threshold: 0.4 }).observe(chat);
+    }
   }
 
   /* Integrations hub: curved lines from the core to each icon */

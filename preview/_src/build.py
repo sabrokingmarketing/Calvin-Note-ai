@@ -532,9 +532,9 @@ def scratch_card():
 
 def home():
     chat = json.dumps({
-        "decide": "Two decisions: the launch moves to 3 March, and the current price holds for the first 100 orders.",
-        "owe": "You own one action: confirm who signs the supplier contract, by Thursday.",
-        "risk": "One risk came up: the supplier has slipped once already, so the new date depends on their next update.",
+        "decide": ["Two decisions: the launch moves to 3 March, and the current price holds for the first 100 orders.", "From 00:21 and 01:03 · Pieter"],
+        "owe": ["You own one action: confirm who signs the supplier contract, by Thursday.", "From 01:22 · Thandi"],
+        "risk": ["One risk came up: the supplier has slipped once already, so the new date depends on their next update.", "From 00:04 · Thandi"],
     })
     facts = f"""<div class="facts">
   <div class="fact"><span class="tag">RRP</span><span class="big">{S.PRICE}</span><p>Once-off. Reserve your folio now; you don't pay on this website.</p></div>
@@ -609,14 +609,19 @@ def home():
       <div class="txt"><h3>Everything in context</h3><p class="d">Each line is tied to who said it and when, so a decision never loses its reason.</p></div>
     </div>
     <div class="fcard tint-gold">
-      <div class="panel"><div class="chat" data-chat='{e(chat)}'>
-        <div class="bubble me">What did we decide?</div>
-        <div class="bubble ai" aria-live="polite">Two decisions: the launch moves to 3 March, and the current price holds for the first 100 orders.</div>
+      <div class="panel ask-panel"><div class="chat ask" data-chat='{e(chat)}'>
+        <div class="ask-head"><img src="assets/img/logo-dark.png" alt="" width="337" height="220"><div><b>Ask the meeting</b><span>Launch check-in · 32 min</span></div><span class="ask-live"><i></i>Ready</span></div>
+        <div class="ask-thread" aria-live="polite">
+          <div class="bubble me">What did we decide?</div>
+          <div class="ask-ai"><span class="ask-av" aria-hidden="true"><img src="assets/img/logo-light.png" alt="" width="337" height="220"></span>
+            <div class="bubble ai"><span class="ask-text">Two decisions: the launch moves to 3 March, and the current price holds for the first 100 orders.</span><span class="ask-src">From 00:21 and 01:03 · Pieter</span></div></div>
+        </div>
         <div class="prompts" aria-label="Try a question">
           <button class="prompt" type="button" data-prompt="decide" aria-pressed="true">What did we decide?</button>
           <button class="prompt" type="button" data-prompt="owe" aria-pressed="false">What do I owe?</button>
           <button class="prompt" type="button" data-prompt="risk" aria-pressed="false">Any risks?</button>
         </div>
+        <div class="ask-input" aria-hidden="true"><span class="ask-typed">Ask about this meeting…</span><span class="ask-caret"></span><span class="ask-send">{ui("arrow-up")}</span></div>
       </div></div>
       <div class="txt"><span class="demo-tag">Example answers</span><h3 style="margin-top:12px">Ask your meeting anything</h3><p class="d">Get a straight answer from the record instead of scrolling through an hour of transcript.</p></div>
     </div>
