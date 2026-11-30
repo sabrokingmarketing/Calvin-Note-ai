@@ -1245,3 +1245,4 @@ body{color:var(--ink)}
 /* Features: photos for action items and mind maps */
 .fx-media-photo img.fx-pos-actions{object-position:50% 42%}
 .fx-media-photo img.fx-pos-mindmap{object-position:18% 50%}
+.hx-callout p{white-space:nowrap;max-width:none}
