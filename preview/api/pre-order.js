@@ -17,10 +17,9 @@ const REPLY_TO_TEAM = "info@survivalguide.co.za";
 
 const BRAND = "The HiNoterBook";
 const TAGLINE = "Your In-person AI NoteTaker";
-const RRP = 7499;
+const RRP = 450; /* US dollars */
 const REWARD_PCT = 10;
 const GIFT = "HiNoter Earpods";
-const GIFT_VALUE = 999;
 const COLOURS = ["Tan", "Onyx", "Stone", "Blush"];
 const PROVINCES = ["Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "Northern Cape", "North West", "Western Cape"];
 
@@ -29,8 +28,8 @@ const INK = "#0b0d12";
 const MUTED = "#6e6e73";
 const LINE = "#e5e9f0";
 
-/* Rand the South African way: R7 499 */
-function rand(n) { return "R" + Math.round(n).toLocaleString("en-US").replace(/,/g, " "); }
+/* US dollars: $450 */
+function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
 function esc(s) {
   return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
 }
@@ -81,7 +80,7 @@ function shell(logoUrl, preheader, inner) {
 </td></tr>
 ${inner}
 <tr><td style="padding:22px 32px 28px;border-top:1px solid ${LINE};font-size:12px;line-height:1.6;color:${MUTED};">
-${esc(BRAND)} · ${esc(TAGLINE)}<br>Prices in South African Rand. Nothing has been charged.
+${esc(BRAND)} · ${esc(TAGLINE)}<br>Prices in US dollars. Nothing has been charged.
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -93,14 +92,14 @@ function row(label, value) {
 
 function customerEmail(o, logoUrl) {
   const priceLine = o.reward
-    ? `<span style="text-decoration:line-through;color:${MUTED};font-weight:400;">${rand(RRP)}</span>&nbsp; ${rand(o.price)} <span style="color:#11623b;">(${REWARD_PCT}% reward applied)</span>`
-    : `${rand(RRP)} (RRP)`;
+    ? `<span style="text-decoration:line-through;color:${MUTED};font-weight:400;">${money(RRP)}</span>&nbsp; ${money(o.price)} <span style="color:#11623b;">(${REWARD_PCT}% reward applied)</span>`
+    : `${money(RRP)} (RRP)`;
   const gets = [
     [`${BRAND} folio in ${o.colour}`, "Stitched leather with an envelope flap and snap closure."],
     ["Built-in AI listening device", "It listens during your meeting and sends every note to your inbox afterwards: a summary, action items and a draft follow-up email."],
-    ["Power bank", "Included, to keep the listening device charged."],
+    ["Enhanced power backup supply", "Keeps the listening device always on for about a week."],
     ["Notepad and pen loop", "For the thoughts you still want to write by hand."],
-    [`Free ${GIFT}`, `Worth ${rand(GIFT_VALUE)}, included with your pre-order.`]
+    [`Free ${GIFT}`, "Included with your pre-order."]
   ].map(function (g) {
     return `<tr><td width="28" style="vertical-align:top;padding:8px 0;"><div style="width:10px;height:10px;border-radius:50%;background:${BLUE};margin-top:6px;"></div></td>
 <td style="padding:8px 0;font-size:15px;line-height:1.5;"><b>${esc(g[0])}</b><br><span style="color:${MUTED};">${esc(g[1])}</span></td></tr>`;
@@ -125,7 +124,7 @@ function customerEmail(o, logoUrl) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${row("Colour", esc(o.colour))}
 ${row("Price", priceLine)}
-${row("Free gift", `${esc(GIFT)} (worth ${rand(GIFT_VALUE)})`)}
+${row("Free gift", `${esc(GIFT)}`)}
 <tr><td style="padding:10px 0;font-size:14px;color:${MUTED};">Reference</td><td style="padding:10px 0;font-size:14px;font-weight:600;">${esc(o.ref)}</td></tr>
 </table></td></tr></table>
 </td></tr>
@@ -139,15 +138,15 @@ ${row("Free gift", `${esc(GIFT)} (worth ${rand(GIFT_VALUE)})`)}
     `Thank you, ${o.firstName}.`, "",
     `Your pre-order for ${BRAND} is in. Our team will be in touch soon to confirm the details with you. Nothing has been charged.`, "",
     `Colour: ${o.colour}`,
-    `Price: ${o.reward ? rand(o.price) + " (" + rand(RRP) + " RRP less " + REWARD_PCT + "% reward)" : rand(RRP) + " (RRP)"}`,
-    `Free gift: ${GIFT} (worth ${rand(GIFT_VALUE)})`,
+    `Price: ${o.reward ? money(o.price) + " (" + money(RRP) + " RRP less " + REWARD_PCT + "% reward)" : money(RRP) + " (RRP)"}`,
+    `Free gift: ${GIFT}`,
     `Reference: ${o.ref}`, "",
     "WHAT YOU'LL GET",
     `- ${BRAND} folio in ${o.colour}: stitched leather, envelope flap, snap closure`,
     "- Built-in AI listening device: every note sent to your inbox after the meeting",
-    "- Power bank to keep it charged",
+    "- Enhanced power backup supply, always on for about a week",
     "- Notepad and pen loop",
-    `- Free ${GIFT}, worth ${rand(GIFT_VALUE)}`, "",
+    `- Free ${GIFT}`, "",
     "WHAT HAPPENS NEXT",
     "1. Our team contacts you.", "2. We confirm your colour, delivery and how to pay.", "3. You pay and we deliver, only once everything is confirmed.", "",
     "Questions? Just reply to this email.", "", `The ${BRAND.replace(/^The /, "")} team`
@@ -169,9 +168,9 @@ ${row("Email", `<a href="mailto:${esc(o.email)}" style="color:${BLUE};">${esc(o.
 ${row("Phone", `<a href="tel:${esc(o.phoneTel)}" style="color:${BLUE};">${esc(o.phone)}</a>`)}
 ${row("Colour", esc(o.colour))}
 ${row("Province", esc(o.province || "Not given"))}
-${row("Price", o.reward ? `${rand(o.price)} once-off <span style="color:${MUTED};font-weight:400;">(${rand(RRP)} RRP less ${REWARD_PCT}% scratch-card reward)</span>` : `${rand(RRP)} once-off (RRP)`)}
+${row("Price", o.reward ? `${money(o.price)} once-off <span style="color:${MUTED};font-weight:400;">(${money(RRP)} RRP less ${REWARD_PCT}% scratch-card reward)</span>` : `${money(RRP)} once-off (RRP)`)}
 ${row("Scratch-card reward", o.reward ? `Yes, ${REWARD_PCT}%` : "No")}
-${row("Free gift", `${esc(GIFT)} (worth ${rand(GIFT_VALUE)})`)}
+${row("Free gift", `${esc(GIFT)}`)}
 ${row("Notes", o.notes ? esc(o.notes).replace(/\n/g, "<br>") : "None")}
 ${row("Consent (POPIA)", "Agreed to be contacted about this pre-order")}
 </table></td></tr>
@@ -180,8 +179,8 @@ ${row("Consent (POPIA)", "Agreed to be contacted about this pre-order")}
   const text = [
     `New pre-order ${o.ref}`, `Received: ${o.when} (SAST)`, "",
     `Name: ${o.name}`, `Email: ${o.email}`, `Phone: ${o.phone}`, `Colour: ${o.colour}`, `Province: ${o.province || "Not given"}`,
-    `Price: ${o.reward ? rand(o.price) + " once-off (" + rand(RRP) + " RRP less " + REWARD_PCT + "% reward)" : rand(RRP) + " once-off (RRP)"}`,
-    `Scratch-card reward: ${o.reward ? "Yes, " + REWARD_PCT + "%" : "No"}`, `Free gift: ${GIFT} (worth ${rand(GIFT_VALUE)})`,
+    `Price: ${o.reward ? money(o.price) + " once-off (" + money(RRP) + " RRP less " + REWARD_PCT + "% reward)" : money(RRP) + " once-off (RRP)"}`,
+    `Scratch-card reward: ${o.reward ? "Yes, " + REWARD_PCT + "%" : "No"}`, `Free gift: ${GIFT}`,
     `Notes: ${o.notes || "None"}`, "Consent (POPIA): agreed to be contacted about this pre-order", "",
     "Next step: contact the customer to confirm colour, delivery and payment."
   ].join("\n").replace(/ /g, " ");

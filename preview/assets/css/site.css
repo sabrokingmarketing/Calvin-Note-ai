@@ -1076,3 +1076,56 @@ body{color:var(--ink)}
 .step-card .bg.bg-3::before{background-position:70% 60%}
 .step-card .bg::after{display:block;opacity:1;mix-blend-mode:normal;
   background:radial-gradient(90% 80% at 30% 0%,rgba(255,255,255,.07),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.25))}
+
+/* ---------- Features page ---------- */
+.fx-rows{display:flex;flex-direction:column;gap:clamp(56px,9vw,120px)}
+.fx-row{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.fx-row.fx-flip .fx-media{order:2}
+.fx-media{position:relative;border-radius:var(--radius-l);overflow:hidden;aspect-ratio:5/4;background:#151516;display:grid;place-items:center}
+.fx-media::before{content:"";position:absolute;inset:0;background:url(../img/leather-black-1200.webp) center/cover no-repeat;opacity:.5}
+.fx-media > *{position:relative}
+.fx-media-photo{background:var(--surface)}
+.fx-media-photo::before{display:none}
+.fx-media-photo img{width:100%;height:100%;object-fit:cover}
+.fx-media.fx-dark{background:#e9e9ec}
+.fx-n{display:block;font-family:var(--font-display);font-stretch:112%;font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+.fx-text h3{font-family:var(--font-display);font-weight:500;font-stretch:110%;font-size:clamp(1.7rem,2.8vw,2.4rem);letter-spacing:-.035em;line-height:1.08}
+.fx-text > p{margin-top:14px;color:var(--muted);font-size:1.05rem;line-height:1.6;max-width:34rem}
+.fx-text .points{list-style:none;margin:22px 0 0;padding:0}
+.fx-text .points li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.fx-text .points li svg{width:20px;height:20px;flex:none;margin-top:2px}
+/* the notes and sharing illustrations */
+.fx-doc{width:min(82%,440px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);font-size:14px}
+.fx-doc-body{padding:18px 20px 20px}
+.fx-doc-body p{margin:4px 0 12px;color:var(--ink)}
+.fx-doc-body ul{margin:6px 0 12px;padding-left:18px}
+.fx-doc-body li{margin:3px 0}
+.fx-k{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-share{position:absolute!important;inset:0;display:grid;place-items:center;background:#c49a70 url(../img/scratch-leather.webp) center/cover no-repeat}
+.fx-media:has(.fx-share)::before{display:none}
+.fx-share::before{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(255,244,230,.7);border-radius:20px;pointer-events:none}
+.fx-share-card{position:relative;width:min(80%,400px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:20px;box-shadow:0 24px 50px -24px rgba(60,36,18,.6)}
+.fx-share-card b{display:block;font-size:1.2rem;margin:6px 0 14px;letter-spacing:-.01em}
+.fx-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fx-chips span{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#f2f2f4;font-size:14px;font-weight:500}
+.fx-chips svg{width:18px;height:18px}
+/* four steps */
+.fx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:none}
+.fx-step{background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);padding:26px}
+.fx-sn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1d1d1f;color:#fff;font-weight:600;font-size:15px}
+.fx-step h3{font-size:1.2rem;letter-spacing:-.02em;margin:18px 0 8px}
+.fx-step p{color:var(--muted);font-size:15px;line-height:1.55}
+/* eight feature cards */
+.fx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fx-card h3{font-size:1.15rem}
+.fx-card p{font-size:15px}
+.fx-card .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#1d1d1f;color:#fff}
+.fx-card .ic svg{width:20px;height:20px}
+@media (max-width:980px){.fx-steps,.fx-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .fx-row{grid-template-columns:1fr}
+  .fx-row.fx-flip .fx-media{order:0}
+  .fx-steps,.fx-grid{grid-template-columns:1fr}
+}
+/* FAQ: the button sits inside the h3, so open the panel by its aria-hidden state */
+.acc-panel[aria-hidden="false"]{grid-template-rows:1fr}

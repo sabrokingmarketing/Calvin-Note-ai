@@ -11,21 +11,23 @@ BRAND = "The HiNoterBook"
 TAGLINE = "Your In-person AI NoteTaker"
 BRAND_BLUE = "#1f5bd6"
 
-PRICE_RAND = 7499           # RRP (recommended retail price) in Rand, once-off
+PRICE_USD = 450             # RRP (recommended retail price) in US dollars, once-off
 REWARD_PCT = 10             # scratch-card reward = the maximum discount (10%)
+CURRENCY = "USD"
 
 
-def rand(n):
-    """Write Rand the South African way: R7 499"""
-    return "R" + f"{n:,}".replace(",", "\u00a0")  # non-breaking space keeps "R7 499" on one line
+def usd(n):
+    """Write US dollars: $450"""
+    return "$" + f"{n:,}"
 
 
-PRICE = rand(PRICE_RAND)                                        # "R7 499"
+PRICE = usd(PRICE_USD)                                          # "$450"
 REWARD = f"{REWARD_PCT}%"                                       # "10%"
-PRICE_REWARD = rand(round(PRICE_RAND * (100 - REWARD_PCT) / 100))  # "R6 749"
-GIFT = "free HiNoter Earpods"
-GIFT_VALUE = rand(999)                      # "R999"
-SAVING = rand(PRICE_RAND - round(PRICE_RAND * (100 - REWARD_PCT) / 100))  # "R750"
+PRICE_REWARD = usd(round(PRICE_USD * (100 - REWARD_PCT) / 100))  # "$405"
+GIFT = "free HiNoter Earpods"                                   # no value shown
+SAVING = usd(PRICE_USD - round(PRICE_USD * (100 - REWARD_PCT) / 100))  # "$45"
+POWER = "enhanced power backup supply"
+POWER_NOTE = "keeps the device always on for about a week"
 
 # TODO: real WhatsApp number in international format, no plus, no leading 0 (e.g. 27821234567)
 WHATSAPP = "27XXXXXXXXX"
@@ -57,63 +59,69 @@ NAV = [
     ("index.html", "Home"),
     ("product.html", "Product"),
     ("how-it-works.html", "How it works"),
-    ("integrations.html", "Integrations"),
+    ("features.html", "Features"),
     ("pricing.html", "Pricing"),
     ("faq.html", "FAQ"),
 ]
 
-# Integrations. status: "planned" (on the roadmap) or "explore" (we are checking if it can be done).
-# Nothing is "live" yet. Change a status only when it really works.
-INTEGRATIONS = [
-    ("openai", "ChatGPT", "AI tools", "planned", "Send a meeting's notes to ChatGPT to ask follow-up questions or reshape them."),
-    ("claude", "Claude", "AI tools", "planned", "Hand a transcript to Claude for a longer read, a brief or a draft."),
-    ("gemini", "Gemini", "AI tools", "planned", "Open notes in Gemini alongside your Google work."),
-    ("zoom", "Zoom", "Meetings", "planned", "Let the assistant join scheduled Zoom calls and capture them."),
-    ("google-meet", "Google Meet", "Meetings", "planned", "Capture Google Meet calls from your calendar."),
-    ("teams", "Microsoft Teams", "Meetings", "planned", "Capture Teams meetings for work accounts."),
-    ("google-calendar", "Google Calendar", "Calendar", "planned", "See upcoming meetings and choose which ones to capture."),
-    ("gmail", "Gmail", "Follow-up", "explore", "Open the drafted follow-up email ready to send."),
-    ("slack", "Slack", "Follow-up", "explore", "Post a short recap to a channel after the call."),
-    ("notion", "Notion", "Notes", "explore", "Save the summary and action items to a Notion page."),
-    ("google-docs", "Google Docs", "Notes", "explore", "Export the full notes as a document."),
-]
-
 FAQ_HOME = [
     ("Where do my notes go after a meeting?",
-     "Straight to your email inbox. When the meeting ends, the assistant sends you the summary, action items and a draft follow-up email to review before you share anything."),
+     "Straight to your inbox. You get the summary, action items and a draft follow-up email to review."),
     ("Is the AI assistant available today?",
-     "Not yet. Pre-orders are open now. When our team contacts you about your pre-order, they will share the timing for the folio and for assistant access."),
+     "Not yet. Pre-orders are open, and our team will share the timing when they contact you."),
     (f"How does the {PRICE} pre-order work?",
-     f"{PRICE} is the recommended retail price (RRP), paid once-off, and it includes {GIFT} worth {GIFT_VALUE}. Fill in the short pre-order form and send it. You don't pay anything on this website. Our team will contact you to confirm your colour, delivery and payment."),
+     "Send the short form; nothing is paid online. Our team contacts you to confirm colour, delivery and payment."),
     ("Which meeting apps will it work with?",
-     "Zoom, Google Meet and Microsoft Teams are planned first. The integrations page shows each one's status, and nothing is marked live until it works."),
+     "It listens in the room, so it works in any in-person meeting. Zoom, Google Meet and Teams connections are planned, but none are live yet."),
     ("Can I edit the notes before I share them?",
-     "Yes, that is the plan. Summaries, action items and the follow-up email are drafts you check and change before anything goes out."),
+     "Yes. The summary, action items and follow-up email are drafts you check first."),
     ("How do I use the 10% scratch-card reward?",
-     f"Scratch the card on the homepage. The reward is saved on your device and applied to your pre-order automatically, so you pay {PRICE_REWARD} instead of {PRICE}."),
+     f"Scratch the card and the reward is applied to your pre-order, so you pay {PRICE_REWARD} instead of {PRICE}."),
 ]
 
 FAQ_MORE = [
     ("What comes in the box?",
-     f"The folio with its built-in AI listening device, a power bank to keep the device charged, and {GIFT} worth {GIFT_VALUE}."),
+     f"The folio with its built-in AI listening device, an {POWER}, and {GIFT}."),
+    ("How long does the power last?",
+     f"The {POWER} {POWER_NOTE}."),
     ("Is there a bigger discount?",
-     f"No. {REWARD} off is the maximum discount, from the scratch card. Every pre-order also includes {GIFT} worth {GIFT_VALUE}."),
+     f"No. {REWARD} off from the scratch card is the maximum, and every pre-order includes {GIFT}."),
     ("Do I need my phone for it to listen?",
-     "No. The AI listening device is built into the folio, so you just open it and start the meeting."),
+     "No. The listening device is built into the folio, so just open it and start."),
     ("Does everyone in the meeting need to agree to being recorded?",
-     "Yes. Tell people at the start when a meeting is being captured. South African law (POPIA) expects people to know how their personal information is used, and it's simply good manners."),
+     "Yes. Tell people at the start that the meeting is being captured, as POPIA expects."),
     ("Will it connect to ChatGPT, Claude and Gemini?",
-     "That is planned, where each company's tools allow it. You would send a meeting's notes to the AI tool you already use. These connections are not live yet."),
+     "That's planned where each company allows it. These connections aren't live yet."),
     ("What colours can I choose?",
-     "Four: Tan, Onyx, Stone and Blush. You choose one on the pre-order form."),
+     "Four: Tan, Onyx, Stone and Blush. Choose one on the pre-order form."),
     ("Do I pay online?",
-     "No. This website doesn't take payments. After you send your pre-order, our team contacts you with the payment details and next steps."),
+     "No. Our team sends payment details after you send your pre-order."),
     ("Can I change my colour after I pre-order?",
-     "Yes. Tell our team when they contact you, or send us a WhatsApp message."),
+     "Yes. Tell our team when they contact you, or send us a WhatsApp."),
     ("Where do you deliver?",
-     "Our team will confirm delivery options for your area when they contact you."),
+     "Our team confirms the delivery options for your area."),
     ("Who is it for?",
-     "People whose days are full of meetings: managers, sales teams, consultants, founders and anyone who takes minutes."),
+     "Anyone whose day is full of meetings: managers, sales teams, consultants and founders."),
+]
+
+# Features page FAQ (written for the folio; no ratings or user counts)
+FAQ_FEATURES = [
+    ("What are AI meeting notes?",
+     "Notes the AI writes for you: a summary, decisions, action items and a mind map."),
+    ("How do I take meeting notes automatically?",
+     "Open the folio and tap to start. Your notes arrive in your inbox when the meeting ends."),
+    ("How does the AI NoteTaker work?",
+     "It listens, transcribes who said what, then turns it into structured notes."),
+    ("How is this different from taking notes by hand?",
+     "Nothing gets missed, and you stay in the conversation instead of writing."),
+    ("Can it make a mind map of the meeting?",
+     "Yes. It turns the discussion into a mind map you can review and share."),
+    ("Do I need to write anything myself?",
+     "No. Your handwritten notes are welcome, but the AI covers the rest."),
+    ("Does it work in any language?",
+     "Several languages are planned. Our team will confirm which when they contact you."),
+    ("Is it ready today?",
+     "Pre-orders are open now. Our team shares the timing when they contact you."),
 ]
 
 # Open items for the owner (also listed in the build report)
@@ -121,10 +129,12 @@ TODO = [
     "WhatsApp number (international format, e.g. 27821234567)",
     "Phone number for tap-to-call",
     "Email address for pre-orders",
-    "What the R7 499 pre-order includes, and delivery timing",
+    "What the $450 pre-order includes, and delivery timing",
     "Official colour names",
     "Folio specifications: size and materials",
-    "Listening device and power bank details (battery life, charging, how notes reach the inbox)",
+    "Listening device and power backup details (charging, how notes reach the inbox)",
+    "Languages supported by the AI NoteTaker",
+    "Screenshots for the Features page and the rows for the How we compare table",
     "Terms for the 10% reward (what it applies to, expiry)",
     "Company name and details for the Privacy Policy and pre-order terms",
     "Lifestyle photos of the folio in use (desk, meeting room)",
@@ -135,24 +145,24 @@ TODO = [
 # Titles: about 50-60 characters. Descriptions: about 140-160 characters.
 SEO = {
     "index.html": ("The HiNoterBook: In-person AI Note Taker for Meetings",
-                   "A leather folio with a built-in AI listening device that takes your meeting notes and emails them to you. Pre-order in South Africa for R7 499."),
+                   "A leather folio with a built-in AI listening device that takes your meeting notes and emails them to you. Pre-order now for $450 with free HiNoter Earpods."),
     "product.html": ("AI Notebook with Built-in Listening Device | The HiNoterBook",
-                     "Stitched leather folio with a built-in AI listening device, power bank, notepad and pen loop. Four colours. Free HiNoter Earpods worth R999."),
+                     "Stitched leather folio with a built-in AI listening device and an enhanced power backup supply. Four colours. Free HiNoter Earpods included."),
     "how-it-works.html": ("How the AI Meeting Note Taker Works | The HiNoterBook",
                           "Tap to start, stay in the conversation, and get your summary, action items and a draft follow-up email in your inbox after every meeting."),
-    "integrations.html": ("AI Note Taker Integrations | The HiNoterBook",
-                          "Planned connections for The HiNoterBook: ChatGPT, Claude, Gemini, Zoom, Google Meet and Microsoft Teams, with an honest status for each."),
-    "pricing.html": ("Price: R7 499 with Free HiNoter Earpods | The HiNoterBook",
-                     "The HiNoterBook costs R7 499 once-off (RRP), with free HiNoter Earpods worth R999. Scratch the card for 10% off. No payment online."),
+    "features.html": ("AI Meeting Notes Features | The HiNoterBook",
+                      "Smart meeting notes, action items, mind maps and easy sharing: see everything The HiNoterBook's in-person AI NoteTaker does for your meetings."),
+    "pricing.html": ("Price: $450 with Free HiNoter Earpods | The HiNoterBook",
+                     "The HiNoterBook costs $450 once-off (RRP), with free HiNoter Earpods. Scratch the card for 10% off and pay $405. No payment online."),
     "faq.html": ("AI Note Taker FAQ: Price, Privacy, Delivery | The HiNoterBook",
-                 "Answers about The HiNoterBook: how the AI note taker works, what is in the box, the R7 499 pre-order, recording consent and POPIA."),
+                 "Answers about The HiNoterBook: how the AI note taker works, what is in the box, the $450 pre-order, recording consent and POPIA."),
     "pre-order.html": ("Pre-order the AI Note Taker Notebook | The HiNoterBook",
-                       "Reserve The HiNoterBook for R7 499 with free HiNoter Earpods. Choose your colour; our team contacts you to confirm. Nothing is charged online."),
+                       "Reserve The HiNoterBook for $450 with free HiNoter Earpods. Choose your colour; our team contacts you to confirm. Nothing is charged online."),
     "contact.html": ("Contact Us | The HiNoterBook",
                      "Questions about The HiNoterBook AI note taker or your pre-order? Contact our team by WhatsApp, phone or email."),
     "privacy.html": ("Privacy Policy (POPIA) | The HiNoterBook",
                      "How The HiNoterBook collects, uses and protects your personal information in line with South Africa's POPIA."),
     "terms.html": ("Pre-order Terms | The HiNoterBook",
-                   "The HiNoterBook pre-order terms: R7 499 RRP once-off, the 10% scratch-card reward, the free HiNoter Earpods and how to cancel."),
+                   "The HiNoterBook pre-order terms: $450 RRP once-off, the 10% scratch-card reward, the free HiNoter Earpods and how to cancel."),
     "404.html": ("Page Not Found | The HiNoterBook", "This page could not be found. Visit The HiNoterBook homepage or pre-order the AI note taker."),
 }

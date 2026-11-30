@@ -5,7 +5,7 @@
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",
-  "theme_color": "#1f5bd6",
+  "theme_color": "#1d1d1f",
   "icons": [
     {
       "src": "/apple-touch-icon.png",

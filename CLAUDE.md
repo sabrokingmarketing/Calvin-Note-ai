@@ -9,7 +9,7 @@ The owner is not a developer. Explain everything in plain, simple English.
 
 ## South Africa essentials
 - No floating WhatsApp button (the owner asked for it to be removed). WhatsApp links use https://wa.me/27XXXXXXXXX (international format, no leading 0).
-- Phone numbers as tap-to-call links. Prices in Rand, written like R7 499 (RRP R7 499 once-off; max discount 10% via the scratch card makes it R6 749; free earpods worth R999 included).
+- Phone numbers as tap-to-call links. Prices in US dollars, written like $450 (RRP $450 once-off; max discount 10% via the scratch card makes it $405; free HiNoter Earpods included, no value shown). Say "enhanced power backup supply", never "power bank".
 - A simple Privacy Policy page that mentions POPIA.
 
 ## Quality bar (check before you finish)

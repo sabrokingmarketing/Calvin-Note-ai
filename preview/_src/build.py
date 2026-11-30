@@ -43,7 +43,7 @@ def lifestyle(stem="life-meeting", alt="A woman in an office holding a tan HiNot
 def inside(slides=None, stem="folio-open", alt="The tan folio lying open on a wooden desk, showing its built-in AI listening device, a pen loop and a cream notebook under the snap flap", w=1600, h=2142):
     items = [
         ("AI listening device", "Built into the folio. It listens during the meeting, then your notes go to your inbox."),
-        ("Power bank", "Included, to keep the listening device charged."),
+        ("Enhanced power backup supply", "Keeps the listening device always on for about a week."),
         ("Notebook", "A lined notepad for the thoughts you want to keep by hand."),
         ("Pen loop", "Your pen stays with your notes."),
         ("Snap closure", "The flap closes with a press stud."),
@@ -110,7 +110,7 @@ def promo():
     <button class="promo-x" type="button" aria-label="Close" data-promo-close>{ui("x")}</button>
     <span class="promo-tag">{ui("gift")}Welcome gift</span>
     <h2 id="promo-title">Scratch to reveal your {S.REWARD} off</h2>
-    <p id="promo-desc">A thank-you for being early. Scratch the card and pay {S.PRICE_REWARD} instead of {S.PRICE} RRP, plus {S.GIFT} worth {S.GIFT_VALUE}.</p>
+    <p id="promo-desc">A thank-you for being early. Scratch the card and pay {S.PRICE_REWARD} instead of {S.PRICE} RRP, plus {S.GIFT}.</p>
     {scratch_group()}
     <button class="promo-later" type="button" data-promo-close>Maybe later</button>
   </div>
@@ -130,13 +130,13 @@ def org():
 
 
 def product_ld():
-    price = f"{S.PRICE_RAND}.00"
+    price = f"{S.PRICE_USD}.00"
     return {"@type": "Product", "@id": S.DOMAIN + "/#product", "name": S.BRAND,
-            "description": "A stitched leather folio with a built-in AI listening device that takes your meeting notes and sends the summary, action items and a draft follow-up email to your inbox after the meeting. Includes a power bank, notepad and pen loop, plus free HiNoter Earpods worth R999.",
+            "description": "A stitched leather folio with a built-in AI listening device that takes your meeting notes and sends the summary, action items and a draft follow-up email to your inbox after the meeting. Includes an enhanced power backup supply that keeps it always on for about a week, a notepad and pen loop, plus free HiNoter Earpods.",
             "brand": {"@type": "Brand", "name": S.BRAND}, "category": "AI note taker",
             "image": [_abs("assets/img/folio-trio-1600.webp"), _abs("assets/img/folio-wood-1600.webp"), _abs("assets/img/folio-studio-1600.webp"), _abs("assets/img/folio-tan-1200.webp")],
             "color": ", ".join(c[1] for c in S.COLOURS), "material": "Leather",
-            "offers": {"@type": "Offer", "url": _abs("pre-order.html"), "price": price, "priceCurrency": "ZAR",
+            "offers": {"@type": "Offer", "url": _abs("pre-order.html"), "price": price, "priceCurrency": S.CURRENCY,
                        "availability": "https://schema.org/PreOrder", "itemCondition": "https://schema.org/NewCondition",
                        "seller": {"@id": S.DOMAIN + "/#organization"}, "areaServed": {"@type": "Country", "name": "South Africa"}}}
 
@@ -219,7 +219,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>window.SITE={json.dumps({"brand": S.BRAND, "price": S.PRICE, "priceReward": S.PRICE_REWARD, "reward": S.REWARD, "gift": S.GIFT + " worth " + S.GIFT_VALUE, "whatsapp": S.WHATSAPP, "email": S.EMAIL, "orderEmail": S.ORDER_EMAIL})};</script>
+<script>window.SITE={json.dumps({"brand": S.BRAND, "price": S.PRICE, "priceReward": S.PRICE_REWARD, "reward": S.REWARD, "gift": S.GIFT, "whatsapp": S.WHATSAPP, "email": S.EMAIL, "orderEmail": S.ORDER_EMAIL})};</script>
 {TOP_SCRIPT}<script defer src="assets/js/site.js"></script>
 </head>
 <body>
@@ -263,7 +263,7 @@ def footer():
       <div class="f-col"><h2>Product</h2><ul>
         <li><a href="product.html">The notebook</a></li>
         <li><a href="how-it-works.html">How it works</a></li>
-        <li><a href="integrations.html">Integrations</a></li>
+        <li><a href="features.html">Features</a></li>
         <li><a href="pricing.html">Pricing</a></li>
       </ul></div>
       <div class="f-col"><h2>Help</h2><ul>
@@ -278,7 +278,7 @@ def footer():
       </ul></div>
     </div>
     <div class="f-bottom">
-      <span>© 2026 {e(S.BRAND)}. Prices in South African Rand.</span>
+      <span>© 2026 {e(S.BRAND)}. Prices in US dollars.</span>
       <span><a href="privacy.html">Privacy Policy (POPIA)</a> · <a href="terms.html">Pre-order terms</a></span>
       <span>Tool icons: gilbarbara/logos and Simple Icons (CC0). Names belong to their owners.</span>
     </div>
@@ -484,7 +484,7 @@ def showcase(h2="A notebook worth carrying into the room", pid="show-img"):
     <ul class="points">
       <li>{ui("check")}<span>Four colours: Tan, Onyx, Stone and Blush.</span></li>
       <li>{ui("check")}<span>RRP {S.PRICE}, once-off. No payment on this website.</span></li>
-      <li>{ui("gift")}<span>Includes {S.GIFT} worth {S.GIFT_VALUE}.</span></li>
+      <li>{ui("gift")}<span>Includes {S.GIFT}.</span></li>
     </ul>
     <div class="actions"><a class="btn btn-primary" href="pre-order.html">Pre-order in <span data-colour-name>{first[1]}</span> {ARR}</a></div>
   </div>
@@ -498,7 +498,7 @@ def hub():
         ("google-calendar", 6, 40, True, True), ("slack", 92, 82, True, True), ("notion", 94, 22, True, True),
         ("gmail", 46, 86, True, True),
     ]
-    names = {i[0]: i[1] for i in S.INTEGRATIONS}
+    names = {"openai": "ChatGPT", "claude": "Claude", "gemini": "Gemini", "zoom": "Zoom", "google-meet": "Google Meet", "teams": "Microsoft Teams", "google-calendar": "Google Calendar", "slack": "Slack", "notion": "Notion", "gmail": "Gmail"}
     out = ""
     for k, x, y, faint, hide in nodes:
         cls = "node" + (" faint" if faint else "") + (" hide-sm" if hide else "")
@@ -536,7 +536,7 @@ def home():
     })
     facts = f"""<div class="facts">
   <div class="fact"><span class="tag">RRP</span><span class="big">{S.PRICE}</span><p>Once-off. Reserve your folio now; you don't pay on this website.</p></div>
-  <div class="fact"><span class="tag">Free with every order</span><span class="big">{S.GIFT_VALUE}</span><p>HiNoter Earpods worth {S.GIFT_VALUE}, included with your pre-order.</p></div>
+  <div class="fact"><span class="tag">Free with every order</span><span class="big">Free</span><p>HiNoter Earpods, included with every pre-order.</p></div>
   <div class="fact"><span class="tag">Early reward</span><span class="big">{S.REWARD}<small>off</small></span><p>Scratch the card further down this page to unlock it.</p></div>
 </div>"""
     steps = [
@@ -571,7 +571,7 @@ def home():
     <p class="hx-sub">A stitched leather folio that listens to your meeting and emails you every note when it ends, so you can stay in the conversation.</p>
     <div class="hx-actions"><a class="btn-square" href="pre-order.html">Pre-order · {S.PRICE}</a><a class="btn-line" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2v11.6c0 .8.9 1.3 1.6.8l8.6-5.8c.6-.4.6-1.2 0-1.6l-8.6-5.8C9.9 4.9 9 5.4 9 6.2z"/></svg>Watch the film</a></div>
   </div>
-  <div class="ticker" aria-label="Highlights"><div class="ticker-track"><ul><li>Pre-orders now open</li><li>Free HiNoter Earpods worth {S.GIFT_VALUE}</li><li>RRP {S.PRICE} once-off</li><li>Scratch the card for {S.REWARD} off</li><li>Built-in AI listening device</li><li>Every note sent to your inbox</li></ul><ul aria-hidden="true"><li>Pre-orders now open</li><li>Free HiNoter Earpods worth {S.GIFT_VALUE}</li><li>RRP {S.PRICE} once-off</li><li>Scratch the card for {S.REWARD} off</li><li>Built-in AI listening device</li><li>Every note sent to your inbox</li></ul></div></div>
+  <div class="ticker" aria-label="Highlights"><div class="ticker-track"><ul><li>Pre-orders now open</li><li>Free HiNoter Earpods</li><li>RRP {S.PRICE} once-off</li><li>Scratch the card for {S.REWARD} off</li><li>Built-in AI listening device</li><li>Every note sent to your inbox</li></ul><ul aria-hidden="true"><li>Pre-orders now open</li><li>Free HiNoter Earpods</li><li>RRP {S.PRICE} once-off</li><li>Scratch the card for {S.REWARD} off</li><li>Built-in AI listening device</li><li>Every note sent to your inbox</li></ul></div></div>
 </section>
 
 <section class="section inbox-sec"><div class="wrap">
@@ -650,7 +650,7 @@ def home():
 <section class="section"><div class="wrap">
   <div class="s-head"><h2>Connect it to the tools you already use</h2></div>
   {hub()}
-  <p class="hub-note">Planned connections include ChatGPT, Claude, Gemini, Zoom, Google Meet and Microsoft Teams. None are live yet. <a class="link" href="integrations.html">See each one's status</a>.</p>
+  <p class="hub-note">Planned connections include ChatGPT, Claude, Gemini, Zoom, Google Meet and Microsoft Teams. None are live yet.</p>
 </div></section>
 
 <section class="section ground-soft" id="rewards"><div class="wrap">{scratch_card()}</div></section>
@@ -675,7 +675,8 @@ def product():
         ("Design", "Envelope flap with stitched edges"),
         ("Finish", "Soft leather finish"),
         ("Inside", "Built-in AI listening device, notebook, pen loop"),
-        ("In the box", "Folio with built-in listening device, a power bank, and " + S.GIFT + " worth " + S.GIFT_VALUE),
+        ("In the box", "Folio with built-in listening device, an " + S.POWER + ", and " + S.GIFT),
+        ("Power", "The " + S.POWER + " " + S.POWER_NOTE),
         ("Closure", "Snap-button flap"),
         ("Colours", "Tan, Onyx, Stone, Blush"),
         ("RRP", S.PRICE + " once-off"),
@@ -743,46 +744,102 @@ def how():
                 body)
 
 
-def integrations():
-    lab = {"planned": "Planned", "explore": "Exploring", "live": "Live"}
-    g = ""
-    for k, n, cat, st, d in S.INTEGRATIONS:
-        g += (f'<div class="int"><div class="int-top"><img src="assets/icons/{k}.svg" alt="" width="36" height="36">'
-              f'<h3>{e(n)}</h3><span class="status {st}">{lab[st]}</span></div><p>{e(d)}</p>'
-              f'<span style="font-size:13px;color:var(--muted)">{e(cat)}</span></div>')
+def features():
+    tan = ('<img src="assets/img/folio-tan-1200.webp" srcset="assets/img/folio-tan-640.webp 640w, assets/img/folio-tan-1200.webp 1200w" '
+           'sizes="(max-width: 860px) 92vw, 560px" width="1200" height="1200" loading="lazy" decoding="async" '
+           'alt="The tan HiNoterBook folio with its stitched envelope flap">')
+    onyx = ('<img src="assets/img/folio-onyx-1200.webp" srcset="assets/img/folio-onyx-640.webp 640w, assets/img/folio-onyx-1200.webp 1200w" '
+            'sizes="(max-width: 860px) 92vw, 560px" width="1200" height="1200" loading="lazy" decoding="async" '
+            'alt="The black HiNoterBook folio with its stitched envelope flap">')
+    notes_ui = f"""<div class="fx-doc" aria-hidden="true">
+  <div class="doc-head">{ui("mail")}Notes: Launch check-in<span class="demo-tag">Example</span></div>
+  <div class="fx-doc-body">
+    <span class="fx-k">Key topics</span><p>Supplier delay · new launch date · pricing</p>
+    <span class="fx-k">Decisions</span><ul><li>Launch moves to 3 March</li><li>Price holds for the first 100 orders</li></ul>
+    <span class="fx-k">Next steps</span><ul><li>Pieter updates the pricing sheet</li><li>Aisha tells the launch partners</li></ul>
+  </div>
+</div>"""
+    share_ui = f"""<div class="fx-share" aria-hidden="true">
+  <div class="fx-share-card">
+    <span class="fx-k">Share your notes</span>
+    <b>Launch check-in</b>
+    <div class="fx-chips"><span>{ui("mail")}Email</span><span>{ui("file-text")}PDF</span><span>{ui("link")}Copy link</span><span>{ui("message-circle")}Message</span></div>
+  </div>
+</div>"""
+    rows = [
+        ("01", "Structured meeting notes, organised for you",
+         "Every meeting is sorted into key topics, decisions, ideas and next steps. No formatting, no tidying up afterwards.",
+         ["Clear sections every time", "Decisions kept with their reasons"], notes_ui, "fx-media-ui"),
+        ("02", "Action items with clear next steps",
+         "The AI picks out every task and follow-up from the conversation, with who owns it, so nothing slips.",
+         ["Owner and due date on each task", "A follow-up email drafted for you"], tan, "fx-media-photo"),
+        ("03", "Mind maps for clear thinking",
+         "Long discussions become a mind map that shows how ideas connect and which ones matter most. Handy for planning and brainstorming.",
+         ["See the whole meeting at a glance", "Great for planning sessions"], onyx, "fx-media-photo fx-dark"),
+        ("04", "Ready to share",
+         "Send the notes and summary to your team in a tap, by email or as a file, straight from your inbox.",
+         ["Email, PDF or a link", "You check everything before it goes out"], share_ui, "fx-media-ui"),
+    ]
+    rw = ""
+    for i, (n, h, p, pts, media, mcls) in enumerate(rows):
+        lis = "".join(f"<li>{ui('check')}<span>{e(x)}</span></li>" for x in pts)
+        rw += (f'<div class="fx-row{" fx-flip" if i % 2 else ""}"><div class="fx-media {mcls}">{media}</div>'
+               f'<div class="fx-text"><span class="fx-n">{n}</span><h3>{e(h)}</h3><p>{e(p)}</p><ul class="points">{lis}</ul></div></div>')
+    steps = [
+        ("Open the folio and tap to start", "The listening device built into the folio starts capturing the meeting. No phone, no app to open."),
+        ("Automatic transcription", "Every word is written down as people talk, with each speaker's name."),
+        ("AI writes your notes and mind map", "From the transcript it makes the summary, decisions, action items and a mind map."),
+        ("Review and share from your inbox", "Your notes arrive by email when the meeting ends. Check them, change anything, then share."),
+    ]
+    st = "".join(f'<li class="fx-step"><span class="fx-sn">{i + 1}</span><h3>{e(h)}</h3><p>{e(p)}</p></li>' for i, (h, p) in enumerate(steps))
+    more = [
+        ("audio-lines", "Audio to text", "What's said in the room becomes text as the meeting happens."),
+        ("notebook-pen", "AI meeting notes", "Structured notes with decisions and action items, sent to your inbox."),
+        ("messages-square", "AI chat", "Ask your meeting a question and get a straight answer from the record."),
+        ("bot", "AI meeting assistant", "Keeps track of the agenda and flags questions that are still open."),
+        ("users", "Speaker names", "Every line is tied to who said it and when."),
+        ("network", "Mind maps", "See how the ideas in a meeting connect, at a glance."),
+        ("send", "Follow-up email", "A draft follow-up written for you, ready to check and send."),
+        ("languages", "Multilingual support", "Meetings in more than one language, planned for the assistant."),
+    ]
+    mc = "".join(f'<div class="card fx-card"><span class="ic">{ui(i)}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, h, p in more)
     body = f"""
-{page_hero("Integrations", "Built to work with the tools you already use", "Here is what we plan to connect, and the honest status of each one.")}
+{page_hero("Features", "AI meeting notes, written while you talk", "The HiNoterBook listens in the room and turns the conversation into organised notes, action items and a mind map, sent to your inbox.", True, '<div class="hero-shot float">' + photo("folio-trio", "Three HiNoterBook folios side by side in tan, black and blush", 1400, 946, "(max-width: 960px) 92vw, 880px") + '</div>')}
 <section class="section"><div class="wrap">
-  <div class="legend"><span><span class="status planned">Planned</span> on our roadmap</span><span><span class="status explore">Exploring</span> checking if it can be done well</span><span><span class="status live">Live</span> works today (none yet)</span></div>
-  <div class="int-grid">{g}</div>
+  <div class="s-head"><span class="eyebrow">Smart meeting notes</span><h2>Generate smart meeting notes</h2><p>Everything you need from a meeting, without writing a word.</p></div>
+  <div class="fx-rows">{rw}</div>
 </div></section>
-<section class="section ground-soft"><div class="wrap">
-  <div class="s-head"><h2>How ChatGPT, Claude and Gemini fit in</h2><p>Your meeting record becomes something you can take to the AI tool you already trust: ask questions, write a brief, plan the next step.</p></div>
-  {hub()}
-  <p class="hub-note">These connections depend on what each company's tools allow. We'll only mark one as live when it works. Names and logos belong to their owners.</p>
+<section class="section ground-surface"><div class="wrap">
+  <div class="s-head"><span class="eyebrow">How it works</span><h2>How you get AI meeting notes</h2><p>Four steps, and you only do the first one.</p></div>
+  <ol class="fx-steps">{st}</ol>
 </div></section>
-{close_band()}
+<section class="section"><div class="wrap">
+  <div class="s-head"><h2>More powerful features</h2><p>The assistant is still being built, so these features may change before launch.</p></div>
+  <div class="fx-grid">{mc}</div>
+</div></section>
+<section class="section ground-surface"><div class="wrap">{faq_block(S.FAQ_FEATURES, "ftq", "AI meeting notes questions")}</div></section>
+{close_band("Never take notes again.", f"Let the folio take the notes while you stay in the conversation. Pre-order yours for {S.PRICE}.")}
 """
-    return page("integrations.html", "Integrations",
-                f"Planned {S.BRAND} integrations with ChatGPT, Claude, Gemini, Zoom, Google Meet and Microsoft Teams, with an honest status for each.",
+    return page("features.html", "Features",
+                f"What {S.BRAND}'s AI NoteTaker does: structured meeting notes, action items, mind maps and easy sharing, sent to your inbox after every meeting.",
                 body)
 
 
 def pricing():
     checks = [
         "The folio in the colour you choose, with its built-in AI listening device",
-        "A power bank to keep it charged",
-        f"{S.GIFT[0].upper() + S.GIFT[1:]} worth {S.GIFT_VALUE}",
+        "An enhanced power backup supply, always on for about a week",
+        f"{S.GIFT[0].upper() + S.GIFT[1:]}",
         "A place on the early-access list for the assistant",
         f"Your {S.REWARD} scratch-card reward, if you've revealed it",
         "A call or message from our team to confirm everything",
     ]
     cl = "".join(f"<li>{ui('check')}<span>{e(c)}</span></li>" for c in checks)
     body = f"""
-{page_hero("Pricing", f"RRP {S.PRICE}, once-off", f"Includes {S.GIFT} worth {S.GIFT_VALUE}. No subscriptions and no payment online. Reserve yours and we'll take it from there.", False)}
+{page_hero("Pricing", f"RRP {S.PRICE}, once-off", f"Includes {S.GIFT}. No subscriptions and no payment online. Reserve yours and we'll take it from there.", False)}
 <section class="section"><div class="wrap">
   <div class="price-wrap">
-    <div class="price-card"><span class="tag">Pre-order</span><div class="price">{price_block()}</div><p class="sub p-note-base">RRP, once-off. Includes {S.GIFT} worth {S.GIFT_VALUE}. Reserve now; our team confirms the details before you pay.</p><p class="sub p-note-reward">Your {S.REWARD} scratch-card reward is applied: you save {S.SAVING}. Includes {S.GIFT} worth {S.GIFT_VALUE}. Our team confirms the details before you pay.</p>
+    <div class="price-card"><span class="tag">Pre-order</span><div class="price">{price_block()}</div><p class="sub p-note-base">RRP, once-off. Includes {S.GIFT}. Reserve now; our team confirms the details before you pay.</p><p class="sub p-note-reward">Your {S.REWARD} scratch-card reward is applied: you save {S.SAVING}. Includes {S.GIFT}. Our team confirms the details before you pay.</p>
       <ul class="checks">{cl}</ul>
       <a class="btn btn-primary" href="pre-order.html">Pre-order for {S.PRICE} {ARR}</a></div>
     <div class="after-card"><h3>What happens next</h3><ol>
@@ -792,7 +849,7 @@ def pricing():
     </ol></div>
   </div>
 </div></section>
-<section class="section ground-surface"><div class="wrap">{faq_block(S.FAQ_HOME[2:3] + S.FAQ_MORE[0:1] + S.FAQ_HOME[5:6] + S.FAQ_MORE[5:8], "pf", "Questions about pre-ordering")}</div></section>
+<section class="section ground-surface"><div class="wrap">{faq_block(S.FAQ_HOME[2:3] + S.FAQ_MORE[0:2] + S.FAQ_HOME[5:6] + S.FAQ_MORE[6:9], "pf", "Questions about pre-ordering")}</div></section>
 {close_band()}
 """
     return page("pricing.html", "Pricing",
@@ -805,7 +862,7 @@ def faq():
 <section class="section"><div class="wrap">{faq_block(S.FAQ_HOME + S.FAQ_MORE, "fq", "Everything people ask us")}</div></section>
 {close_band()}
 """
-    return page("faq.html", "FAQ", f"Answers about {S.BRAND}: the AI assistant, the {S.PRICE} pre-order, integrations, recording consent and the scratch-card reward.", body)
+    return page("faq.html", "FAQ", f"Answers about {S.BRAND}: the AI assistant, the {S.PRICE} pre-order, recording consent and the scratch-card reward.", body)
 
 
 def preorder():
@@ -816,7 +873,7 @@ def preorder():
     provinces = ["Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "Northern Cape", "North West", "Western Cape"]
     po = "".join(f"<option>{p}</option>" for p in provinces)
     body = f"""
-{page_hero("Pre-order", f"Reserve yours for {S.PRICE}", f"RRP, with {S.GIFT} worth {S.GIFT_VALUE} included. Send your details and our team will contact you with the next steps. You don't pay anything on this website.", False)}
+{page_hero("Pre-order", f"Reserve yours for {S.PRICE}", f"RRP, with {S.GIFT} included. Send your details and our team will contact you with the next steps. You don't pay anything on this website.", False)}
 <section class="section-tight"><div class="wrap">
 <div class="form-shell" data-form-shell>
   <div class="form-card">
@@ -855,7 +912,7 @@ def preorder():
   </div>
   <aside class="side-card" aria-label="Order summary">
     {photo("folio-lineup", "HiNoterBook folios in tan, black and blush", 906, 650, "(max-width: 860px) 90vw, 420px", "lineup")}
-    <div class="p">{price_block()}</div><p class="p-note-base">RRP, once-off. Includes {S.GIFT} worth {S.GIFT_VALUE}. Nothing is charged on this website.</p><p class="p-note-reward">Your {S.REWARD} scratch-card reward is applied: you save {S.SAVING}. Includes {S.GIFT} worth {S.GIFT_VALUE}. Nothing charged on this website.</p>
+    <div class="p">{price_block()}</div><p class="p-note-base">RRP, once-off. Includes {S.GIFT}. Nothing is charged on this website.</p><p class="p-note-reward">Your {S.REWARD} scratch-card reward is applied: you save {S.SAVING}. Includes {S.GIFT}. Nothing charged on this website.</p>
     <ul><li>Our team confirms colour, delivery and payment with you</li><li>Change your colour any time before it ships</li><li>Questions? <a class="link" href="https://wa.me/{S.WHATSAPP}">WhatsApp us</a></li></ul>
   </aside>
 </div>
@@ -918,11 +975,11 @@ def terms():
     body = f"""
 {page_hero("Pre-order terms", "Pre-order terms", "The simple rules behind the pre-order, in plain English.", False)}
 <section class="section"><div class="wrap"><div class="prose">
-<h2>The pre-order</h2><p>The recommended retail price (RRP) is {S.PRICE}, once-off, and includes {S.GIFT} worth {S.GIFT_VALUE}. Sending a pre-order reserves your place. It is not a payment and it is not a binding purchase until our team has confirmed the details with you and you have paid.</p>
+<h2>The pre-order</h2><p>The recommended retail price (RRP) is {S.PRICE}, once-off, and includes {S.GIFT}. Sending a pre-order reserves your place. It is not a payment and it is not a binding purchase until our team has confirmed the details with you and you have paid.</p>
 <h2>What happens next</h2><p>Our team contacts you to confirm your colour, delivery and how to pay. If anything about the product or timing changes, we'll tell you before you pay.</p>
 <h2>The {S.REWARD} reward</h2><p>The scratch-card reward is {S.REWARD} off your pre-order, so you pay {S.PRICE_REWARD} instead of {S.PRICE}. This is the maximum discount; it cannot be combined with other discounts. One reward per customer. Our team confirms the final amount with you before payment.</p>
 <h2>Changing your mind</h2><p>You can cancel a pre-order at any time before you pay, by WhatsApp or email. After payment, the Consumer Protection Act and your other legal rights still apply.</p>
-<h2>The AI assistant</h2><p>Features and integrations described on this website are planned and may change. We mark integrations as live only when they work.</p>
+<h2>The AI assistant</h2><p>Features and connections to other tools described on this website are planned and may change. We mark a connection as live only when it works.</p>
 <p class="note-box" style="margin-top:32px">Last updated: November 2026.</p>
 </div></div></section>
 """
@@ -942,7 +999,7 @@ def notfound():
 
 
 PAGES = {
-    "index.html": home, "product.html": product, "how-it-works.html": how, "integrations.html": integrations,
+    "index.html": home, "product.html": product, "how-it-works.html": how, "features.html": features,
     "pricing.html": pricing, "faq.html": faq, "pre-order.html": preorder, "contact.html": contact,
     "privacy.html": privacy, "terms.html": terms, "404.html": notfound,
 }
@@ -956,7 +1013,7 @@ if __name__ == "__main__":
     imgs = {"index.html": ["folio-trio-1600.webp", "folio-wood-1600.webp", "folio-cafe-1600.webp", "life-meeting-1600.webp"],
             "product.html": ["folio-trio-1600.webp", "folio-studio-1600.webp", "folio-tan-1200.webp", "folio-onyx-1200.webp", "folio-stone-1200.webp", "folio-blush-1200.webp"],
             "how-it-works.html": ["folio-wood-1600.webp"], "pre-order.html": ["folio-lineup-1600.webp"]}
-    prio = {"index.html": "1.0", "product.html": "0.9", "pre-order.html": "0.9", "pricing.html": "0.8", "how-it-works.html": "0.8", "faq.html": "0.7", "integrations.html": "0.6", "contact.html": "0.5", "privacy.html": "0.3", "terms.html": "0.3"}
+    prio = {"index.html": "1.0", "product.html": "0.9", "pre-order.html": "0.9", "pricing.html": "0.8", "how-it-works.html": "0.8", "faq.html": "0.7", "features.html": "0.8", "contact.html": "0.5", "privacy.html": "0.3", "terms.html": "0.3"}
     rows = ""
     for n in PAGES:
         if n == "404.html":
@@ -969,25 +1026,27 @@ if __name__ == "__main__":
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {S.DOMAIN}/sitemap.xml\n")
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({
         "name": S.BRAND, "short_name": "HiNoterBook", "description": S.TAGLINE, "start_url": "/", "display": "browser",
-        "background_color": "#ffffff", "theme_color": "#1f5bd6",
+        "background_color": "#ffffff", "theme_color": "#1d1d1f",
         "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}, {"src": "/favicon-64.png", "sizes": "64x64", "type": "image/png"}]}, indent=2))
-    faqs = "\n".join(f"- {q} {a}" for q, a in S.FAQ_HOME + S.FAQ_MORE)
+    faqs = "\n".join(f"- {q} {a}" for q, a in S.FAQ_HOME + S.FAQ_MORE + S.FAQ_FEATURES)
     open(os.path.join(OUT, "llms.txt"), "w").write(f"""# {S.BRAND}
 
 > {S.TAGLINE}. A stitched leather folio with a built-in AI listening device. It listens during in-person meetings and emails you the summary, action items and a draft follow-up email afterwards. Sold in South Africa.
 
 ## Key facts
 - Price: {S.PRICE} once-off (recommended retail price). Maximum discount {S.REWARD} via the website scratch card ({S.PRICE_REWARD}).
-- Free gift: HiNoter Earpods worth {S.GIFT_VALUE} with every pre-order.
-- In the box: folio with built-in AI listening device, power bank, notepad and pen loop.
+- Free gift: HiNoter Earpods with every pre-order.
+- In the box: folio with built-in AI listening device, enhanced power backup supply (always on for about a week), notepad and pen loop.
 - Colours: {", ".join(c[1] for c in S.COLOURS)}.
 - Status: pre-orders open. Nothing is charged online; the team contacts each customer to confirm colour, delivery and payment.
-- Integrations (ChatGPT, Claude, Gemini, Zoom, Google Meet, Microsoft Teams) are planned, not live yet.
+- Connections to ChatGPT, Claude, Gemini, Zoom, Google Meet and Microsoft Teams are planned, not live yet.
+- Prices are in US dollars.
 
 ## Pages
 - [Home]({S.DOMAIN}/): overview, video and how the notes reach your inbox
 - [Product]({S.DOMAIN}/product.html): details, colours and what is inside
 - [How it works]({S.DOMAIN}/how-it-works.html): before, during and after the meeting
+- [Features]({S.DOMAIN}/features.html): AI meeting notes, action items, mind maps and sharing
 - [Pricing]({S.DOMAIN}/pricing.html): {S.PRICE} RRP and what is included
 - [Pre-order]({S.DOMAIN}/pre-order.html): reserve yours
 - [FAQ]({S.DOMAIN}/faq.html)
