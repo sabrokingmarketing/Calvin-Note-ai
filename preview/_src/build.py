@@ -431,14 +431,16 @@ def notes_examples(idp="ex"):
     <span class="eyebrow">After the meeting</span>
     <h2>Notes you can use the minute the call ends</h2>
     <p class="lede">When the meeting ends, every note is sent straight to your inbox for you to review: a short summary, who does what, and a follow-up email ready to check and send. Here is an example.</p>
-    <div class="tablist" role="tablist" aria-label="Example outputs">
-      <button class="tab" role="tab" id="{idp}-t1" aria-selected="true" aria-controls="{idp}-p1">Summary</button>
-      <button class="tab" role="tab" id="{idp}-t2" aria-selected="false" aria-controls="{idp}-p2" tabindex="-1">Action items</button>
-      <button class="tab" role="tab" id="{idp}-t3" aria-selected="false" aria-controls="{idp}-p3" tabindex="-1">Follow-up email</button>
+    <div class="tab-row">
+      <div class="tablist" role="tablist" aria-label="Example outputs" data-autoplay="5500">
+        <button class="tab" role="tab" id="{idp}-t1" aria-selected="true" aria-controls="{idp}-p1"><span class="tab-n">1</span>Summary<i class="tab-bar" aria-hidden="true"></i></button>
+        <button class="tab" role="tab" id="{idp}-t2" aria-selected="false" aria-controls="{idp}-p2" tabindex="-1"><span class="tab-n">2</span>Action items<i class="tab-bar" aria-hidden="true"></i></button>
+        <button class="tab" role="tab" id="{idp}-t3" aria-selected="false" aria-controls="{idp}-p3" tabindex="-1"><span class="tab-n">3</span><span>Follow-up<span class="tab-x"> email</span></span><i class="tab-bar" aria-hidden="true"></i></button>
+      </div>
     </div>
   </div>
   <div class="doc">
-    <div class="doc-head">{ui("mail")}In your inbox · Notes: Launch check-in<span class="demo-tag">Example</span></div>
+    <div class="doc-head">{ui("mail")}In your inbox · Notes: Launch check-in<span class="demo-tag">Example</span><button class="step-pause tab-pause" type="button" aria-pressed="false" aria-label="Pause the example" data-autoplay-pause><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2v11.6c0 .8.9 1.3 1.6.8l8.6-5.8c.6-.4.6-1.2 0-1.6l-8.6-5.8C9.9 4.9 9 5.4 9 6.2z"/></svg></button></div>
     <div class="doc-body">
       <div class="doc-panel" role="tabpanel" id="{idp}-p1" aria-labelledby="{idp}-t1" tabindex="0">
         <h3>Launch check-in</h3><p class="meta">Thandi N., Pieter V., Aisha K.</p>

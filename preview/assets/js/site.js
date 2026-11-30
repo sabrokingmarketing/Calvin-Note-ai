@@ -89,7 +89,7 @@
     });
   });
 
-  /* Tabs (notes examples) — click or arrow keys, never timed */
+  /* Tabs (notes examples) — click or arrow keys; the notes example also plays 1-2-3 on its own (see below) */
   document.querySelectorAll("[role=tablist]").forEach(function (list) {
     var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
     function select(t, focus) {
@@ -712,4 +712,49 @@
   new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) start(); else stop(); });
   }, { threshold: 0.25 }).observe(box);
+})();
+
+/* Notes example: play Summary -> Action items -> Follow-up email in a loop.
+   Pauses while hovered, focused, off screen, or when the pause button is pressed. */
+(function () {
+  document.querySelectorAll("[data-autoplay]").forEach(function (list) {
+    var tabs = [].slice.call(list.querySelectorAll("[role=tab]"));
+    var wrap = list.closest(".notes-wrap") || list.parentElement;
+    var btn = wrap.querySelector("[data-autoplay-pause]");
+    var dur = +list.getAttribute("data-autoplay") || 5500;
+    var elapsed = 0, last = 0, inView = false, hover = false, focusIn = false, userPaused = false;
+    function current() { for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute("aria-selected") === "true") return i; return 0; }
+    function bar(p) { var b = tabs[current()].querySelector(".tab-bar"); if (b) b.style.transform = "scaleX(" + p + ")"; }
+    function reset() { elapsed = 0; tabs.forEach(function (t) { var b = t.querySelector(".tab-bar"); if (b) b.style.transform = "scaleX(0)"; }); }
+    function paused() { return userPaused || !inView || hover || focusIn || document.hidden; }
+    function frame(now) {
+      if (last && !paused()) {
+        elapsed += now - last;
+        if (elapsed >= dur) {
+          var next = tabs[(current() + 1) % tabs.length];
+          next.click();
+          var p = document.getElementById(next.getAttribute("aria-controls"));
+          if (p) { p.classList.remove("tab-in"); void p.offsetWidth; p.classList.add("tab-in"); }
+          reset();
+        } else bar(elapsed / dur);
+      }
+      last = now;
+      requestAnimationFrame(frame);
+    }
+    list.addEventListener("tabchange", function () { reset(); });
+    wrap.addEventListener("mouseenter", function () { hover = true; });
+    wrap.addEventListener("mouseleave", function () { hover = false; });
+    wrap.addEventListener("focusin", function (e) { if (e.target !== btn) focusIn = true; });
+    wrap.addEventListener("focusout", function () { focusIn = false; });
+    if (btn) btn.addEventListener("click", function () {
+      userPaused = !userPaused;
+      btn.setAttribute("aria-pressed", String(userPaused));
+      btn.setAttribute("aria-label", userPaused ? "Play the example" : "Pause the example");
+      wrap.classList.toggle("is-paused", userPaused);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0.35 }).observe(wrap);
+    } else inView = true;
+    requestAnimationFrame(frame);
+  });
 })();
