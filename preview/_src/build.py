@@ -744,6 +744,51 @@ def how():
                 body)
 
 
+def features_hero():
+    """Features page hero: text on the left, an example notes panel on the right (all drawn in HTML, example content)."""
+    mind = """<svg class="fh-map-svg" viewBox="0 0 260 300" aria-hidden="true">
+  <g fill="none" stroke="#c7c7cc" stroke-width="1.4">
+    <path d="M40 150 C 80 150, 80 50, 120 50"/><path d="M40 150 C 80 150, 80 120, 120 120"/>
+    <path d="M40 150 C 80 150, 80 190, 120 190"/><path d="M40 150 C 80 150, 80 260, 120 260"/>
+    <path d="M170 50 C 190 50, 190 30, 210 30"/><path d="M170 50 C 190 50, 190 72, 210 72"/>
+    <path d="M170 190 C 190 190, 190 170, 210 170"/><path d="M170 190 C 190 190, 190 212, 210 212"/>
+  </g>
+  <g fill="#1d1d1f"><circle cx="40" cy="150" r="4"/><circle cx="120" cy="50" r="3"/><circle cx="120" cy="120" r="3"/><circle cx="120" cy="190" r="3"/><circle cx="120" cy="260" r="3"/></g>
+</svg>"""
+    labels = [("Launch check-in", 6, 46, "fh-ml-root"), ("Supplier delay", 47, 13, ""), ("New date", 47, 37, ""),
+              ("Pricing", 47, 60, ""), ("Partners", 47, 84, ""), ("2 weeks late", 80, 9, "fh-ml-leaf"),
+              ("Next update", 80, 24, "fh-ml-leaf"), ("100 orders", 80, 56, "fh-ml-leaf"), ("By Friday", 80, 71, "fh-ml-leaf")]
+    ml = "".join(f'<span class="fh-ml {c}" style="left:{x}%;top:{y}%">{t}</span>' for t, x, y, c in labels)
+    panel = f"""<div class="fh-panel" aria-hidden="true">
+  <span class="fh-badge">{ui("check")}Instant notes</span>
+  <div class="fh-map">{mind}{ml}</div>
+  <div class="fh-note">
+    <div class="fh-tabs"><span>{ui("audio-lines")}</span><span class="on">{ui("file-text")}Summary</span><span>{ui("list-checks")}</span><span>{ui("network")}</span></div>
+    <div class="fh-sec"><b>Action items</b>
+      <p class="done">{ui("square-check")}<s>Confirm the supplier's new date</s></p>
+      <p><i class="fh-box"></i>Update the pricing sheet · Pieter</p>
+      <p><i class="fh-box"></i>Tell the launch partners · Aisha</p>
+      <p class="add">{ui("plus")}Add action item</p></div>
+    <div class="fh-sec"><b>{ui("chart-bar")}Summary</b>
+      <p class="txt">The supplier is two weeks late, so the team moved the launch from February to 3 March and kept the current price for the first 100 orders.</p></div>
+    <div class="fh-sec"><b>Key decisions</b>
+      <p class="txt"><strong>New launch date:</strong> 3 March, after the supplier's update.</p></div>
+  </div>
+  <div class="fh-call">{ui("sparkles")}<span><b>Decision:</b> the launch moves to 3 March and the price holds for the first 100 orders.</span></div>
+  <span class="fh-tag">Example</span>
+</div>"""
+    return f"""<section class="sky page-hero fh"><div class="wrap fh-grid" data-enter>
+  <div class="fh-copy">
+    <span class="crumb">Features · AI NoteTaker</span>
+    <h1>AI meeting notes,<br> taken for you</h1>
+    <p class="lede">{e(S.BRAND)} turns every in-person meeting into structured notes you can act on. No typing, nothing missed: the built-in AI listening device captures the conversation and your notes arrive in your inbox when the meeting ends.</p>
+    <div class="actions"><a class="btn btn-primary" href="pre-order.html">Pre-order for {S.PRICE} {ARR}</a><a class="btn btn-white" href="how-it-works.html">See how it works</a></div>
+    <p class="fh-small">No payment online · Free HiNoter Earpods</p>
+  </div>
+  {panel}
+</div></section>"""
+
+
 def features():
     tan = ('<img src="assets/img/folio-tan-1200.webp" srcset="assets/img/folio-tan-640.webp 640w, assets/img/folio-tan-1200.webp 1200w" '
            'sizes="(max-width: 860px) 92vw, 560px" width="1200" height="1200" loading="lazy" decoding="async" '
@@ -804,7 +849,7 @@ def features():
     ]
     mc = "".join(f'<div class="card fx-card"><span class="ic">{ui(i)}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, h, p in more)
     body = f"""
-{page_hero("Features", "AI meeting notes, written while you talk", "The HiNoterBook listens in the room and turns the conversation into organised notes, action items and a mind map, sent to your inbox.", True, '<div class="hero-shot float">' + photo("folio-trio", "Three HiNoterBook folios side by side in tan, black and blush", 1400, 946, "(max-width: 960px) 92vw, 880px") + '</div>')}
+{features_hero()}
 <section class="section"><div class="wrap">
   <div class="s-head"><span class="eyebrow">Smart meeting notes</span><h2>Generate smart meeting notes</h2><p>Everything you need from a meeting, without writing a word.</p></div>
   <div class="fx-rows">{rw}</div>
