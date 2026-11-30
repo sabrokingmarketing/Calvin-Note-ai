@@ -923,3 +923,11 @@ body{color:var(--ink)}
 /* inbox section that now holds the laptop */
 .inbox-sec .stage{margin-top:0}
 .hx-title{text-transform:none}
+
+/* Hero: warm amber photo background (darkened so white text stays readable) */
+.hx{background:#1a120c url(../img/hero-amber-1600.webp) center/cover no-repeat}
+.hx::after{top:0;height:auto;background:
+  linear-gradient(180deg,rgba(12,8,5,.30) 0%,rgba(12,8,5,.10) 38%,rgba(12,8,5,.62) 78%,rgba(12,8,5,.80) 100%),
+  linear-gradient(90deg,rgba(12,8,5,.55) 0%,rgba(12,8,5,.15) 55%,rgba(12,8,5,0) 100%)}
+.hx-sub{margin-top:18px}
+@media (max-width:700px){.hx{background-image:url(../img/hero-amber-960.webp)}}
