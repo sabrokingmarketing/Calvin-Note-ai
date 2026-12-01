@@ -1092,7 +1092,11 @@ PAGES = {
 }
 
 def linkify(html):
-    """Point internal links at the clean public addresses (/features instead of features.html)."""
+    """Point internal links at the clean public addresses (/features instead of features.html),
+    and make every file path start at the site root (/assets/...), so pages work at any address."""
+    html = re.sub(r'((?:src|href|poster|data-src)=")(assets/|favicon-|apple-touch-icon|site\.webmanifest|og\.jpg)', r'\1/\2', html)
+    html = re.sub(r'(srcset="[^"]*")', lambda m: re.sub(r'(^|[",]\s*)assets/', r'\1/assets/', m.group(1)), html)
+    html = re.sub(r"url\((['\"]?)assets/", r"url(\1/assets/", html)
     html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="/' + (m.group(1) or "") + '"', html)
     return re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: 'href="/' + m.group(1) + (m.group(2) or "") + '"', html)
 

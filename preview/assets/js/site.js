@@ -387,7 +387,7 @@
   var scratchCards = [];
   var LEATHER = new Image();
   LEATHER.decoding = "async";
-  LEATHER.src = "assets/img/scratch-leather.webp";
+  LEATHER.src = "/assets/img/scratch-leather.webp";
   LEATHER.addEventListener("load", function () {
     scratchCards.forEach(function (c) { if (c && c.untouched()) c.paint(); });
   });
