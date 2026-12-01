@@ -1309,3 +1309,28 @@ body{color:var(--ink)}
 .ask.is-thinking .ask-src{display:none}
 .ask.is-thinking .bubble.ai{min-height:0}
 .ask-head b{white-space:nowrap}
+
+/* Tools hub on phones: six icons evenly spaced on a slowly turning ring around the core */
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+@media (max-width:700px){
+  .hub{height:auto;aspect-ratio:1;width:100%;max-width:380px;margin:4px auto 0;container-type:inline-size}
+  .hub svg.lines{display:none}
+  .hub::before,.hub::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+  .hub::before{width:78cqw;height:78cqw;border:1.5px dashed rgba(29,29,31,.16)}
+  .hub::after{width:52cqw;height:52cqw;background:radial-gradient(circle,rgba(29,29,31,.06),rgba(29,29,31,0) 70%);border:1px solid rgba(29,29,31,.06)}
+  .hub .core{top:50%;width:30cqw;z-index:1;box-shadow:0 0 0 3.5cqw rgba(0,0,0,.04),0 16px 34px -12px rgba(0,0,0,.45)}
+  .hub .node{left:50%!important;top:50%!important;width:15cqw;height:15cqw;opacity:1;z-index:2;
+    transform:translate(-50%,-50%) rotate(calc(var(--a0) + var(--spin))) translateX(39cqw) rotate(calc(-1 * (var(--a0) + var(--spin))));
+    box-shadow:0 8px 20px -8px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.05);animation:hubSpin 70s linear infinite}
+  .hub .node:hover{transform:translate(-50%,-50%) rotate(calc(var(--a0) + var(--spin))) translateX(39cqw) rotate(calc(-1 * (var(--a0) + var(--spin))))}
+  .hub .node img{width:48%;height:48%}
+  .hub .node:nth-of-type(1){--a0:-90deg}
+  .hub .node:nth-of-type(4){--a0:-30deg}
+  .hub .node:nth-of-type(6){--a0:30deg}
+  .hub .node:nth-of-type(5){--a0:90deg}
+  .hub .node:nth-of-type(2){--a0:150deg}
+  .hub .node:nth-of-type(3){--a0:210deg}
+  .hub-note{margin-top:22px;font-size:1rem;max-width:22rem}
+}
+@keyframes hubSpin{to{--spin:360deg}}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.hub .node{animation:none}}

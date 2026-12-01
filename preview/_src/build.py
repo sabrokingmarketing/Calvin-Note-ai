@@ -495,7 +495,7 @@ def showcase(h2="A notebook worth carrying into the room", pid="show-img"):
 
 def hub():
     nodes = [  # icon, x%, y%, faint, hide on small
-        ("openai", 22, 22, False, False), ("claude", 33, 60, False, False), ("gemini", 15, 78, True, True),
+        ("openai", 22, 22, False, False), ("claude", 33, 60, False, False), ("gemini", 15, 78, True, False),
         ("zoom", 70, 18, False, False), ("google-meet", 64, 66, False, False), ("teams", 82, 52, False, False),
         ("google-calendar", 6, 40, True, True), ("slack", 92, 82, True, True), ("notion", 94, 22, True, True),
         ("gmail", 46, 86, True, True),

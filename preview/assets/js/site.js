@@ -371,7 +371,7 @@
     });
     svg.innerHTML = d + (reduce ? "" : pulses);
   }
-  if (hub) { drawHub(); window.addEventListener("resize", drawHub); window.addEventListener("load", drawHub); }
+  if (hub) { drawHub(); window.addEventListener("resize", drawHub); window.addEventListener("load", drawHub); setTimeout(drawHub, 1200); setTimeout(drawHub, 2600); }
 
   /* Reward state shared by the scratch card and the pre-order form */
   function hasReward() { return store.get(REWARD_KEY) === "1"; }
