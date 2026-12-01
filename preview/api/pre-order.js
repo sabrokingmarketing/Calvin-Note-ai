@@ -51,7 +51,7 @@ function allowedOrigin(req) {
   let host;
   try { host = new URL(origin).host; } catch (e) { return false; }
   const own = req.headers["x-forwarded-host"] || req.headers.host || "";
-  return host === own || /(^|\.)hinoterbook\.co\.za$/.test(host) || /\.vercel\.app$/.test(host);
+  return host === own || /(^|\.)thehinoterbook\.com$/.test(host) || /(^|\.)hinoterbook\.co\.za$/.test(host) || /\.vercel\.app$/.test(host);
 }
 
 async function sendEmail(key, payload) {

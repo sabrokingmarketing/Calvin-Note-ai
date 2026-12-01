@@ -17,11 +17,13 @@ def ui(name, cls=""):
     return svg.replace(' width="24" height="24"', ' width="20" height="20"', 1)
 
 
-def photo(stem, alt, w, h, sizes="(max-width: 860px) 92vw, 760px", cls="", style=""):
-    """A real photograph (800/1600 widths)."""
+def photo(stem, alt, w, h, sizes="(max-width: 860px) 92vw, 760px", cls="", style="", eager=False):
+    """A real photograph (800/1600 widths). eager=True for the main image at the top of a page."""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    mid = f"assets/img/{stem}-1200.webp 1200w, " if os.path.exists(os.path.join(OUT, f"assets/img/{stem}-1200.webp")) else ""
     return (f'<img class="{cls}" src="assets/img/{stem}-1600.webp" '
-            f'srcset="assets/img/{stem}-800.webp 800w, assets/img/{stem}-1600.webp 1600w" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async"{f' style="{style}"' if style else ""}>')
+            f'srcset="assets/img/{stem}-800.webp 800w, {mid}assets/img/{stem}-1600.webp 1600w" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{e(alt)}" {load}{f' style="{style}"' if style else ""}>')
 
 
 def lifestyle(stem="life-meeting", alt="A woman in an office holding a tan HiNoterBook folio and a pencil, with colleagues working at a table behind her",
@@ -123,9 +125,21 @@ def _abs(p):
     return S.DOMAIN + "/" + p
 
 
+def clean_url(path):
+    """Public address of a page: / for home, /features for features.html (Vercel cleanUrls)."""
+    return S.DOMAIN + "/" + ("" if path == "index.html" else path[:-5] if path.endswith(".html") else path)
+
+
+# FAQs that are actually visible on each page (FAQPage markup only where the questions are shown)
+def faq_for(path):
+    return {"index.html": S.FAQ_HOME, "features.html": S.FAQ_FEATURES,
+            "pricing.html": S.FAQ_HOME[2:3] + S.FAQ_MORE[0:2] + S.FAQ_HOME[5:6] + S.FAQ_MORE[6:9],
+            "faq.html": S.FAQ_HOME + S.FAQ_MORE}.get(path)
+
+
 def org():
     return {"@type": "Organization", "@id": S.DOMAIN + "/#organization", "name": S.BRAND, "url": S.DOMAIN + "/",
-            "logo": {"@type": "ImageObject", "url": _abs("assets/img/logo.png"), "width": 337, "height": 220},
+            "logo": {"@type": "ImageObject", "url": _abs("assets/img/logo-dark.png"), "width": 337, "height": 220},
             "slogan": S.TAGLINE, "areaServed": {"@type": "Country", "name": "South Africa"}}
 
 
@@ -136,7 +150,7 @@ def product_ld():
             "brand": {"@type": "Brand", "name": S.BRAND}, "category": "AI note taker",
             "image": [_abs("assets/img/folio-trio-1600.webp"), _abs("assets/img/folio-wood-1600.webp"), _abs("assets/img/folio-studio-1600.webp"), _abs("assets/img/folio-tan-1200.webp")],
             "color": ", ".join(c[1] for c in S.COLOURS), "material": "Leather",
-            "offers": {"@type": "Offer", "url": _abs("pre-order.html"), "price": price, "priceCurrency": S.CURRENCY,
+            "offers": {"@type": "Offer", "url": _abs("pre-order"), "price": price, "priceCurrency": S.CURRENCY,
                        "availability": "https://schema.org/PreOrder", "itemCondition": "https://schema.org/NewCondition",
                        "seller": {"@id": S.DOMAIN + "/#organization"}, "areaServed": {"@type": "Country", "name": "South Africa"}}}
 
@@ -162,12 +176,16 @@ def schema(path, full, desc, url):
                       "duration": "PT30S", "contentUrl": _abs("assets/video/folio-film-1080.mp4"), "embedUrl": S.DOMAIN + "/#film",
                       "publisher": {"@id": S.DOMAIN + "/#organization"}})
     out = [{"@context": "https://schema.org", "@graph": graph}]
-    if path == "faq.html":
-        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in S.FAQ_HOME + S.FAQ_MORE]})
+    faqs = faq_for(path)
+    if faqs:
+        out.append({"@context": "https://schema.org", "@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     return out
 
 
+ANALYTICS = ('<script>if(location.hostname==="' + S.DOMAIN.split("//")[1] + '"){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};'
+             'window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};'
+             '["/_vercel/insights/script.js","/_vercel/speed-insights/script.js"].forEach(function(u){var s=document.createElement("script");s.defer=true;s.src=u;document.head.appendChild(s)})}</script>\n')
 MARK = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" '
         'stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/>'
         '<path d="M3.5 7.5 12 13l8.5-5.5"/><circle cx="12" cy="16.4" r="1.35" fill="#fff" stroke="none"/></svg>')
@@ -182,7 +200,8 @@ def img(stem, alt, sizes="(max-width: 700px) 90vw, 600px", cls="", eager=False, 
 
 def head(title, desc, path):
     full, desc = S.SEO.get(path, (f"{title} | {S.BRAND}", desc))
-    url = S.DOMAIN + "/" + ("" if path == "index.html" else path)
+    url = clean_url(path)
+    og = f"{S.DOMAIN}/assets/og/{'home' if path == 'index.html' else path[:-5]}.jpg"
     robots = "noindex, follow" if path == "404.html" else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     ld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for x in schema(path, full, desc, url))
     return f"""<!doctype html>
@@ -194,7 +213,7 @@ def head(title, desc, path):
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="{robots}">
 {"" if path == "404.html" else f'<link rel="canonical" href="{url}">'}
-<meta name="theme-color" content="#1f5bd6">
+<meta name="theme-color" content="#1d1d1f">
 <meta name="application-name" content="{e(S.BRAND)}">
 <meta property="og:type" content="{'product' if path in ('product.html', 'pre-order.html') else 'website'}">
 <meta property="og:locale" content="en_ZA">
@@ -202,14 +221,16 @@ def head(title, desc, path):
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{S.DOMAIN}/og.jpg">
+<meta property="og:image" content="{og}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(S.BRAND)}: {e(S.TAGLINE)}. RRP {S.PRICE} with free HiNoter Earpods.">
+<meta property="og:image:alt" content="{e(full)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(full)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{S.DOMAIN}/og.jpg">
+<meta name="twitter:image" content="{og}">
+<meta name="twitter:image:alt" content="{e(full)}">
 <link rel="manifest" href="site.webmanifest">
 {ld}
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -220,7 +241,7 @@ def head(title, desc, path):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>window.SITE={json.dumps({"brand": S.BRAND, "price": S.PRICE, "priceReward": S.PRICE_REWARD, "reward": S.REWARD, "gift": S.GIFT, "whatsapp": S.WHATSAPP, "email": S.EMAIL, "orderEmail": S.ORDER_EMAIL})};</script>
-{TOP_SCRIPT}<script defer src="assets/js/site.js"></script>
+{TOP_SCRIPT}{ANALYTICS}<script defer src="assets/js/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -402,7 +423,7 @@ def app_frame():
         <aside class="mlist"><div class="mlist-h">Inbox <span>1 new</span></div>{rows}</aside>
         <article class="mread">
           <div class="mhead">
-            <span class="mlogo"><img src="assets/img/logo-dark.png" alt=""></span>
+            <span class="mlogo"><img src="assets/img/logo-dark.png" alt="" width="337" height="220"></span>
             <div><h5>Your notes: Launch check-in</h5><p><b>{e(S.BRAND)}</b> to me · Today 10:42 · sent when your meeting ended</p></div>
           </div>
           <div class="mcard">
@@ -565,7 +586,7 @@ def home():
 <section class="hx" aria-labelledby="hero-title">
   <div class="hx-word wrap" aria-hidden="true"><span data-fit>HiNoterBook</span></div>
   <div class="hx-prod">
-    <img src="assets/img/folio-trio-1600.webp" srcset="assets/img/folio-trio-800.webp 800w, assets/img/folio-trio-1600.webp 1400w" sizes="(max-width: 700px) 92vw, 46vw" width="1400" height="946" alt="The HiNoterBook leather folios in tan, black and blush" fetchpriority="high" decoding="async">
+    <img src="assets/img/folio-trio-1200.webp" srcset="assets/img/folio-trio-800.webp 800w, assets/img/folio-trio-1200.webp 1200w, assets/img/folio-trio-1600.webp 1400w" sizes="(max-width: 700px) 92vw, 46vw" width="1400" height="946" alt="The HiNoterBook leather folios in tan, black and blush" fetchpriority="high">
     <div class="hx-callout" aria-hidden="true"><p>Where luxury leather<br>meets tech.</p><span class="hx-line"></span></div>
   </div>
   <div class="wrap hx-bottom">
@@ -693,7 +714,7 @@ def product():
     ]
     rows = "".join(f"<li><b style='min-width:11rem;display:inline-block'>{e(k)}</b><span>{e(v)}</span></li>" for k, v in specs)
     body = f"""
-{page_hero("The notebook", "A stitched folio with an assistant inside the work", "Paper for the ideas you want to keep by hand. An AI assistant for everything that was said.", True, '<div class="hero-shot float">' + photo("folio-trio", "Three HiNoterBook folios side by side in tan, black and blush", 1400, 946, "(max-width: 960px) 92vw, 880px") + '</div>')}
+{page_hero("The notebook", "An AI meeting notebook in stitched leather", "Paper for the ideas you want to keep by hand. An AI assistant for everything that was said.", True, '<div class="hero-shot float">' + photo("folio-trio", "Three HiNoterBook folios side by side in tan, black and blush", 1400, 946, "(max-width: 960px) 92vw, 880px", eager=True) + '</div>')}
 <section class="section ground-sand"><div class="wrap">{showcase("Choose the colour you'll carry every day", "prod-img")}</div></section>
 <section class="section"><div class="wrap">{inside(None, "folio-studio", "The tan folio lying open on a plain grey background, showing its built-in AI listening device, a pen loop, a lined notepad and the snap-button flap", 1600, 2142)}</div></section>
 <section class="section ground-surface"><div class="wrap">{lifestyle()}</div></section>
@@ -736,7 +757,7 @@ def how():
     ]
     u = "".join(f'<div class="uc"><span class="ic">{ui(i)}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, h, p in uc)
     body = f"""
-{page_hero("How it works", "Before, during and after every meeting", "Three simple stages. You stay in the conversation; your notes arrive in your inbox afterwards.")}
+{page_hero("How it works", "How to record in-person meetings without a phone", "Three simple stages. You stay in the conversation; your notes arrive in your inbox afterwards.")}
 <section class="section"><div class="wrap"><div class="timeline">{t}</div></div></section>
 <section class="section ground-surface"><div class="wrap">{lifestyle("folio-wood", "The tan folio lying open on a dark wooden boardroom table, showing its built-in AI listening device, a pen loop and a lined notepad, with a pen and coffee mug beside it and a city view behind", 1600, 2142, "Set up in seconds", "Open the folio and start the meeting", "The listening device is built in, your notebook lies flat and your pen is in its loop. Nothing to set up on the table.", "50% 68%")}</div></section>
 <section class="section ground-surface"><div class="wrap">{notes_examples("hw")}</div></section>
@@ -902,7 +923,7 @@ def pricing():
     ]
     cl = "".join(f"<li>{ui('check')}<span>{e(c)}</span></li>" for c in checks)
     body = f"""
-{page_hero("Pricing", f"RRP {S.PRICE}, once-off", f"Includes {S.GIFT}. No subscriptions and no payment online. Reserve yours and we'll take it from there.", False)}
+{page_hero("Pricing", f"AI note taker price: RRP {S.PRICE}, once-off", f"Includes {S.GIFT}. No subscriptions and no payment online. Reserve yours and we'll take it from there.", False)}
 <section class="section"><div class="wrap">
   <div class="price-wrap">
     <div class="price-card"><span class="tag">Pre-order</span><div class="price">{price_block()}</div><p class="sub p-note-base">RRP, once-off. Includes {S.GIFT}. Reserve now; our team confirms the details before you pay.</p><p class="sub p-note-reward">Your {S.REWARD} scratch-card reward is applied: you save {S.SAVING}. Includes {S.GIFT}. Our team confirms the details before you pay.</p>
@@ -924,7 +945,7 @@ def pricing():
 
 def faq():
     body = f"""
-{page_hero("FAQ", "Questions, answered plainly", "If yours isn't here, ask us on WhatsApp or send us a message.")}
+{page_hero("FAQ", "AI note taker FAQ, answered plainly", "If yours isn't here, ask us on WhatsApp or send us a message.")}
 <section class="section"><div class="wrap">{faq_block(S.FAQ_HOME + S.FAQ_MORE, "fq", "Everything people ask us")}</div></section>
 {close_band()}
 """
@@ -939,7 +960,7 @@ def preorder():
     provinces = ["Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "Northern Cape", "North West", "Western Cape"]
     po = "".join(f"<option>{p}</option>" for p in provinces)
     body = f"""
-{page_hero("Pre-order", f"Reserve yours for {S.PRICE}", f"RRP, with {S.GIFT} included. Send your details and our team will contact you with the next steps. You don't pay anything on this website.", False)}
+{page_hero("Pre-order", f"Pre-order your AI notebook for {S.PRICE}", f"RRP, with {S.GIFT} included. Send your details and our team will contact you with the next steps. You don't pay anything on this website.", False)}
 <section class="section-tight"><div class="wrap">
 <div class="form-shell" data-form-shell>
   <div class="form-card">
@@ -989,7 +1010,7 @@ def preorder():
 
 def contact():
     body = f"""
-{page_hero("Contact", "Talk to a person, not a form", "WhatsApp is the quickest way to reach us. Email and phone work too.", False)}
+{page_hero("Contact", "Contact us: talk to a person, not a form", "WhatsApp is the quickest way to reach us. Email and phone work too.", False)}
 <section class="section-tight"><div class="wrap">
   <div class="contact-grid">
     <a class="c-card" href="https://wa.me/{S.WHATSAPP}"><span class="ic" style="background:#e9f8ef">{'<img src="assets/icons/whatsapp.svg" alt="" width="22" height="22">'}</span><b>WhatsApp</b><span class="v">{S.WHATSAPP_DISPLAY}</span><span>Usually the fastest reply</span></a>
@@ -1070,53 +1091,70 @@ PAGES = {
     "privacy.html": privacy, "terms.html": terms, "404.html": notfound,
 }
 
+def linkify(html):
+    """Point internal links at the clean public addresses (/features instead of features.html)."""
+    html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="/' + (m.group(1) or "") + '"', html)
+    return re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: 'href="/' + m.group(1) + (m.group(2) or "") + '"', html)
+
+
 if __name__ == "__main__":
     for name, fn in PAGES.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
-            f.write(fn())
+            f.write(linkify(fn()))
     import datetime
     today = datetime.date.today().isoformat()
     imgs = {"index.html": ["folio-trio-1600.webp", "folio-wood-1600.webp", "folio-cafe-1600.webp", "life-meeting-1600.webp"],
             "product.html": ["folio-trio-1600.webp", "folio-studio-1600.webp", "folio-tan-1200.webp", "folio-onyx-1200.webp", "folio-stone-1200.webp", "folio-blush-1200.webp"],
-            "how-it-works.html": ["folio-wood-1600.webp"], "pre-order.html": ["folio-lineup-1600.webp"]}
-    prio = {"index.html": "1.0", "product.html": "0.9", "pre-order.html": "0.9", "pricing.html": "0.8", "how-it-works.html": "0.8", "faq.html": "0.7", "features.html": "0.8", "contact.html": "0.5", "privacy.html": "0.3", "terms.html": "0.3"}
+            "how-it-works.html": ["folio-wood-1600.webp"], "pre-order.html": ["folio-lineup-1600.webp"],
+            "features.html": ["feat-actions-1200.webp", "feat-mindmap-1200.webp"]}
+    # (priority, how often it changes)
+    meta = {"index.html": ("1.0", "weekly"), "product.html": ("0.9", "weekly"), "pre-order.html": ("0.9", "weekly"),
+            "features.html": ("0.8", "monthly"), "pricing.html": ("0.8", "monthly"), "how-it-works.html": ("0.8", "monthly"),
+            "faq.html": ("0.7", "monthly"), "contact.html": ("0.5", "yearly"), "privacy.html": ("0.3", "yearly"), "terms.html": ("0.3", "yearly")}
     rows = ""
     for n in PAGES:
         if n == "404.html":
             continue
-        loc = S.DOMAIN + "/" + ("" if n == "index.html" else n)
+        pr, cf = meta.get(n, ("0.5", "monthly"))
         im = "".join(f"<image:image><image:loc>{S.DOMAIN}/assets/img/{i}</image:loc></image:image>" for i in imgs.get(n, []))
-        rows += f"<url><loc>{loc}</loc><lastmod>{today}</lastmod><priority>{prio.get(n, '0.5')}</priority>{im}</url>\n"
+        rows += f"<url><loc>{clean_url(n)}</loc><lastmod>{today}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority>{im}</url>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + rows + "</urlset>\n")
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {S.DOMAIN}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(
+        "# The HiNoterBook\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_src/\nDisallow: /*.md$\n\n"
+        f"Sitemap: {S.DOMAIN}/sitemap.xml\n")
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({
-        "name": S.BRAND, "short_name": "HiNoterBook", "description": S.TAGLINE, "start_url": "/", "display": "browser",
+        "name": S.BRAND, "short_name": "HiNoterBook", "description": S.TAGLINE, "start_url": "/", "scope": "/", "display": "browser",
         "background_color": "#ffffff", "theme_color": "#1d1d1f",
-        "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}, {"src": "/favicon-64.png", "sizes": "64x64", "type": "image/png"}]}, indent=2))
+        "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}, {"src": "/favicon-64.png", "sizes": "64x64", "type": "image/png"},
+                  {"src": "/favicon-32.png", "sizes": "32x32", "type": "image/png"}]}, indent=2))
     faqs = "\n".join(f"- {q} {a}" for q, a in S.FAQ_HOME + S.FAQ_MORE + S.FAQ_FEATURES)
+    u = clean_url
     open(os.path.join(OUT, "llms.txt"), "w").write(f"""# {S.BRAND}
 
-> {S.TAGLINE}. A stitched leather folio with a built-in AI listening device. It listens during in-person meetings and emails you the summary, action items and a draft follow-up email afterwards. Sold in South Africa.
+> {S.TAGLINE}. {S.BRAND} is a premium AI meeting notebook: a stitched leather folio with an AI listening device built in. It listens during in-person meetings, transcribes them, and sends the notes (summary, decisions, action items and a draft follow-up email) to your inbox after the meeting for you to review. It does not need a phone.
 
 ## Key facts
-- Price: {S.PRICE} once-off (recommended retail price). Maximum discount {S.REWARD} via the website scratch card ({S.PRICE_REWARD}).
+- Name: {S.BRAND} (tagline: "{S.TAGLINE}").
+- Price: {S.PRICE} USD once-off (recommended retail price). The website scratch card gives a maximum {S.REWARD} off, so {S.PRICE_REWARD}.
 - Free gift: HiNoter Earpods with every pre-order.
-- In the box: folio with built-in AI listening device, enhanced power backup supply (always on for about a week), notepad and pen loop.
+- In the box: folio with built-in AI listening device, an enhanced power backup supply that keeps it always on for about a week, notepad and pen loop.
 - Colours: {", ".join(c[1] for c in S.COLOURS)}.
 - Status: pre-orders open. Nothing is charged online; the team contacts each customer to confirm colour, delivery and payment.
 - Connections to ChatGPT, Claude, Gemini, Zoom, Google Meet and Microsoft Teams are planned, not live yet.
-- Prices are in US dollars.
+- Based in South Africa; prices are shown in US dollars.
 
 ## Pages
-- [Home]({S.DOMAIN}/): overview, video and how the notes reach your inbox
-- [Product]({S.DOMAIN}/product.html): details, colours and what is inside
-- [How it works]({S.DOMAIN}/how-it-works.html): before, during and after the meeting
-- [Features]({S.DOMAIN}/features.html): AI meeting notes, action items, mind maps and sharing
-- [Pricing]({S.DOMAIN}/pricing.html): {S.PRICE} RRP and what is included
-- [Pre-order]({S.DOMAIN}/pre-order.html): reserve yours
-- [FAQ]({S.DOMAIN}/faq.html)
-- [Privacy Policy (POPIA)]({S.DOMAIN}/privacy.html)
+- [Home]({u("index.html")}): overview, video and how the notes reach your inbox
+- [Product]({u("product.html")}): the AI meeting notebook, colours and what is inside
+- [How it works]({u("how-it-works.html")}): recording in-person meetings without a phone, before, during and after
+- [Features]({u("features.html")}): AI meeting notes, action items, mind maps and sharing
+- [Pricing]({u("pricing.html")}): {S.PRICE} RRP and what is included
+- [Pre-order]({u("pre-order.html")}): reserve yours
+- [FAQ]({u("faq.html")}): common questions
+- [Contact]({u("contact.html")})
+- [Privacy Policy (POPIA)]({u("privacy.html")})
+- [Pre-order terms]({u("terms.html")})
 
 ## FAQ
 {faqs}

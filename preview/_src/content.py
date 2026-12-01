@@ -41,7 +41,7 @@ EMAIL = "hello@hinoterbook.example"
 # TODO: city or area the team works from (district only)
 LOCATION = "South Africa"
 # TODO: live domain, used for sitemap.xml and share links
-DOMAIN = "https://hinoterbook.co.za"
+DOMAIN = "https://thehinoterbook.com"   # production domain (no www, https)
 # TODO: business hours
 HOURS = "Monday to Friday, during business hours"
 
@@ -143,26 +143,27 @@ TODO = [
 
 # ---------- Search (SEO): the title and description Google shows for each page ----------
 # Titles: about 50-60 characters. Descriptions: about 140-160 characters.
-SEO = {
-    "index.html": ("The HiNoterBook: In-person AI Note Taker for Meetings",
-                   "A leather folio with a built-in AI listening device that takes your meeting notes and emails them to you. Pre-order now for $450 with free HiNoter Earpods."),
-    "product.html": ("AI Notebook with Built-in Listening Device | The HiNoterBook",
-                     "Stitched leather folio with a built-in AI listening device and an enhanced power backup supply. Four colours. Free HiNoter Earpods included."),
-    "how-it-works.html": ("How the AI Meeting Note Taker Works | The HiNoterBook",
-                          "Tap to start, stay in the conversation, and get your summary, action items and a draft follow-up email in your inbox after every meeting."),
-    "features.html": ("AI Meeting Notes Features | The HiNoterBook",
-                      "Smart meeting notes, action items, mind maps and easy sharing: see everything The HiNoterBook's in-person AI NoteTaker does for your meetings."),
-    "pricing.html": ("Price: $450 with Free HiNoter Earpods | The HiNoterBook",
-                     "The HiNoterBook costs $450 once-off (RRP), with free HiNoter Earpods. Scratch the card for 10% off and pay $405. No payment online."),
-    "faq.html": ("AI Note Taker FAQ: Price, Privacy, Delivery | The HiNoterBook",
-                 "Answers about The HiNoterBook: how the AI note taker works, what is in the box, the $450 pre-order, recording consent and POPIA."),
-    "pre-order.html": ("Pre-order the AI Note Taker Notebook | The HiNoterBook",
-                       "Reserve The HiNoterBook for $450 with free HiNoter Earpods. Choose your colour; our team contacts you to confirm. Nothing is charged online."),
-    "contact.html": ("Contact Us | The HiNoterBook",
-                     "Questions about The HiNoterBook AI note taker or your pre-order? Contact our team by WhatsApp, phone or email."),
-    "privacy.html": ("Privacy Policy (POPIA) | The HiNoterBook",
-                     "How The HiNoterBook collects, uses and protects your personal information in line with South Africa's POPIA."),
-    "terms.html": ("Pre-order Terms | The HiNoterBook",
-                   "The HiNoterBook pre-order terms: $450 RRP once-off, the 10% scratch-card reward, the free HiNoter Earpods and how to cancel."),
-    "404.html": ("Page Not Found | The HiNoterBook", "This page could not be found. Visit The HiNoterBook homepage or pre-order the AI note taker."),
+SEO = {  # page: (title 50-60 characters, description 140-160 characters). Inner pages use the template "<page> | The HiNoterBook".
+    'index.html': ('The HiNoterBook: In-person AI Note Taker for Meetings',
+        'A leather folio with a built-in AI listening device that takes your meeting notes and emails them to you. Pre-order now for $450 with free HiNoter Earpods.'),
+    'product.html': ('AI Meeting Notebook in Stitched Leather | The HiNoterBook',
+        'An AI meeting notebook in stitched leather, with a built-in AI listening device and an enhanced power backup supply. Four colours. Free HiNoter Earpods.'),
+    'how-it-works.html': ('How to Record Meetings Without a Phone | The HiNoterBook',
+        'How to take notes in in-person meetings without a phone: open the folio, tap to start, and get notes, action items and a follow-up email in your inbox.'),
+    'features.html': ('AI Meeting Notes, Action Items & Mind Maps | The HiNoterBook',
+        'AI meeting notes written for you: structured summaries, action items with owners, mind maps and a draft follow-up email, sent to your inbox after meetings.'),
+    'pricing.html': ('AI Note Taker Price: $450, Free Earpods | The HiNoterBook',
+        'The HiNoterBook AI note taker costs $450 once-off (RRP) with free HiNoter Earpods. Scratch the card for 10% off and pay $405. Nothing is charged online.'),
+    'faq.html': ('AI Note Taker FAQ: Pre-orders and Privacy | The HiNoterBook',
+        'Answers about The HiNoterBook AI note taker: how it records in-person meetings, what is in the box, the $450 pre-order, recording consent and POPIA.'),
+    'pre-order.html': ('Pre-order the AI Note Taker Notebook | The HiNoterBook',
+        'Pre-order The HiNoterBook AI notebook for $450 with free HiNoter Earpods. Pick your colour and our team contacts you to confirm. Nothing is charged online.'),
+    'contact.html': ('Contact Us About Your AI Notebook Order | The HiNoterBook',
+        'Questions about The HiNoterBook AI meeting notebook or your pre-order? Contact our team by WhatsApp, phone or email and a real person will help you out.'),
+    'privacy.html': ('Privacy Policy and POPIA Compliance | The HiNoterBook',
+        "How The HiNoterBook collects, uses and protects your personal information when you pre-order, in line with South Africa's POPIA. Read our privacy policy."),
+    'terms.html': ('Pre-order Terms and Scratch-card Reward | The HiNoterBook',
+        'The HiNoterBook pre-order terms: the $450 RRP once-off, the 10% scratch-card reward, the free HiNoter Earpods, delivery, and how to change or cancel.'),
+    '404.html': ('Page Not Found | The HiNoterBook',
+        'This page could not be found. Visit The HiNoterBook homepage, see the AI meeting notes features, read the FAQ or pre-order your AI note taker today.'),
 }

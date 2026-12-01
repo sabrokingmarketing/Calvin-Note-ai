@@ -1,25 +1,28 @@
 # The HiNoterBook
 
-> Your In-person AI NoteTaker. A stitched leather folio with a built-in AI listening device. It listens during in-person meetings and emails you the summary, action items and a draft follow-up email afterwards. Sold in South Africa.
+> Your In-person AI NoteTaker. The HiNoterBook is a premium AI meeting notebook: a stitched leather folio with an AI listening device built in. It listens during in-person meetings, transcribes them, and sends the notes (summary, decisions, action items and a draft follow-up email) to your inbox after the meeting for you to review. It does not need a phone.
 
 ## Key facts
-- Price: $450 once-off (recommended retail price). Maximum discount 10% via the website scratch card ($405).
+- Name: The HiNoterBook (tagline: "Your In-person AI NoteTaker").
+- Price: $450 USD once-off (recommended retail price). The website scratch card gives a maximum 10% off, so $405.
 - Free gift: HiNoter Earpods with every pre-order.
-- In the box: folio with built-in AI listening device, enhanced power backup supply (always on for about a week), notepad and pen loop.
+- In the box: folio with built-in AI listening device, an enhanced power backup supply that keeps it always on for about a week, notepad and pen loop.
 - Colours: Tan, Onyx, Stone, Blush.
 - Status: pre-orders open. Nothing is charged online; the team contacts each customer to confirm colour, delivery and payment.
 - Connections to ChatGPT, Claude, Gemini, Zoom, Google Meet and Microsoft Teams are planned, not live yet.
-- Prices are in US dollars.
+- Based in South Africa; prices are shown in US dollars.
 
 ## Pages
-- [Home](https://hinoterbook.co.za/): overview, video and how the notes reach your inbox
-- [Product](https://hinoterbook.co.za/product.html): details, colours and what is inside
-- [How it works](https://hinoterbook.co.za/how-it-works.html): before, during and after the meeting
-- [Features](https://hinoterbook.co.za/features.html): AI meeting notes, action items, mind maps and sharing
-- [Pricing](https://hinoterbook.co.za/pricing.html): $450 RRP and what is included
-- [Pre-order](https://hinoterbook.co.za/pre-order.html): reserve yours
-- [FAQ](https://hinoterbook.co.za/faq.html)
-- [Privacy Policy (POPIA)](https://hinoterbook.co.za/privacy.html)
+- [Home](https://thehinoterbook.com/): overview, video and how the notes reach your inbox
+- [Product](https://thehinoterbook.com/product): the AI meeting notebook, colours and what is inside
+- [How it works](https://thehinoterbook.com/how-it-works): recording in-person meetings without a phone, before, during and after
+- [Features](https://thehinoterbook.com/features): AI meeting notes, action items, mind maps and sharing
+- [Pricing](https://thehinoterbook.com/pricing): $450 RRP and what is included
+- [Pre-order](https://thehinoterbook.com/pre-order): reserve yours
+- [FAQ](https://thehinoterbook.com/faq): common questions
+- [Contact](https://thehinoterbook.com/contact)
+- [Privacy Policy (POPIA)](https://thehinoterbook.com/privacy)
+- [Pre-order terms](https://thehinoterbook.com/terms)
 
 ## FAQ
 - Where do my notes go after a meeting? Straight to your inbox. You get the summary, action items and a draft follow-up email to review.

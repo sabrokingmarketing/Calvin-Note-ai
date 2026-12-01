@@ -1,5 +1,8 @@
+# The HiNoterBook
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /_src/
+Disallow: /*.md$
 
-Sitemap: https://hinoterbook.co.za/sitemap.xml
+Sitemap: https://thehinoterbook.com/sitemap.xml

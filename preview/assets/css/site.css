@@ -1334,3 +1334,5 @@ body{color:var(--ink)}
 }
 @keyframes hubSpin{to{--spin:360deg}}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.hub .node{animation:none}}
+/* hero folios: keep the gentle rise but paint immediately (faster largest-paint time) */
+@media (prefers-reduced-motion:no-preference){@keyframes hxProd{from{transform:translateY(28px) scale(.97)}to{transform:none}}}
