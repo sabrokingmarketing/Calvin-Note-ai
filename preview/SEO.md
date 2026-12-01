@@ -64,7 +64,7 @@ Every description is 140–160 characters, unique, and includes the page's prima
 - Domain changed everywhere to https://thehinoterbook.com: canonicals, Open Graph, structured data, sitemap, robots and llms.txt.
 - Clean addresses (`/features` instead of `/features.html`). Internal links use them directly, so there are no redirect hops.
 - `vercel.json` permanent redirects:
-  - www.thehinoterbook.com → thehinoterbook.com
+  - www.thehinoterbook.com → thehinoterbook.com is set in Vercel's Domains settings (not in `vercel.json`), so it can never point at a domain that isn't connected yet
   - hinoterbook.co.za and www.hinoterbook.co.za → thehinoterbook.com
   - `/integrations` → `/features`
   - every `*.html` address → its clean address (Vercel does this automatically with `cleanUrls`)
